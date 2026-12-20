@@ -1,4 +1,3 @@
-
 let registerBtn = document.getElementById("registerBtn");
 let registerSection = document.getElementById("register");
 let registerForm = document.getElementById("registerForm");
@@ -6,6 +5,9 @@ let registerForm = document.getElementById("registerForm");
 let membersList = document.getElementById("membersList");
 let historyList = document.getElementById("historyList");
 let memberSearch = document.getElementById("memberSearch");
+
+let totalIncome = document.getElementById("totalIncome");
+let totalDebt = document.getElementById("totalDebt");
 
 let members = JSON.parse(localStorage.getItem("members")) || [];
 let subscriptions = JSON.parse(localStorage.getItem("subscriptions")) || [];
@@ -102,13 +104,15 @@ members = members.map(function(member, index) {
 localStorage.setItem("members", JSON.stringify(members));
 localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
 
-// محاسبه آمار داشبورد
+// محاسبه آمار داشبورد و گزارش مالی
 function updateDashboard() {
     document.getElementById("totalMembers").textContent =
         members.length.toLocaleString("fa-IR");
 
     let activeCount = 0;
     let unpaidCount = 0;
+    let income = 0;
+    let debt = 0;
 
     members.forEach(function(member) {
         let memberSubscriptions = subscriptions.filter(function(subscription) {
@@ -135,8 +139,11 @@ function updateDashboard() {
             activeCount++;
         }
 
-        if (latestSubscription.payment === "unpaid") {
+        if (latestSubscription.payment === "paid") {
+            income += Number(latestSubscription.price) || 0;
+        } else {
             unpaidCount++;
+            debt += Number(latestSubscription.price) || 0;
         }
     });
 
@@ -145,6 +152,12 @@ function updateDashboard() {
 
     document.getElementById("unpaidMembers").textContent =
         unpaidCount.toLocaleString("fa-IR");
+
+    totalIncome.textContent =
+        income.toLocaleString("fa-IR") + " تومان";
+
+    totalDebt.textContent =
+        debt.toLocaleString("fa-IR") + " تومان";
 }
 
 // باز و بسته کردن فرم ثبت شاگرد
@@ -185,37 +198,37 @@ function displayMembers() {
 
         let status = "بدون اشتراک";
 
-if (activeSubscription) {
-    let expired = isSubscriptionExpired(activeSubscription);
+        if (activeSubscription) {
+            let expired = isSubscriptionExpired(activeSubscription);
 
-    let usedSessions = activeSubscription.attendance.filter(function(date) {
-        return date !== "";
-    }).length;
+            let usedSessions = activeSubscription.attendance.filter(function(date) {
+                return date !== "";
+            }).length;
 
-    let completed = usedSessions >= Number(activeSubscription.plan);
+            let completed = usedSessions >= Number(activeSubscription.plan);
 
-    if (expired) {
-        status = "منقضی‌شده";
-    } else if (completed) {
-        status = "جلسات تمام‌شده";
-    } else {
-        status = "فعال";
-    }
-}
+            if (expired) {
+                status = "منقضی‌شده";
+            } else if (completed) {
+                status = "جلسات تمام‌شده";
+            } else {
+                status = "فعال";
+            }
+        }
 
-let values = [
-    member.fullName,
-    member.phone,
-    activeSubscription ? activeSubscription.plan + " جلسه" : "بدون اشتراک",
-    activeSubscription
-        ? Number(activeSubscription.price).toLocaleString("fa-IR") + " تومان"
-        : "-",
-    activeSubscription
-        ? activeSubscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده"
-        : "-",
-    activeSubscription ? formatDate(activeSubscription.startDate) : "-",
-    status
-];
+        let values = [
+            member.fullName,
+            member.phone,
+            activeSubscription ? activeSubscription.plan + " جلسه" : "بدون اشتراک",
+            activeSubscription
+                ? Number(activeSubscription.price).toLocaleString("fa-IR") + " تومان"
+                : "-",
+            activeSubscription
+                ? activeSubscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده"
+                : "-",
+            activeSubscription ? formatDate(activeSubscription.startDate) : "-",
+            status
+        ];
 
         values.forEach(function(value) {
             let cell = document.createElement("td");
@@ -238,6 +251,7 @@ let values = [
             document.getElementById("phone").value = member.phone;
 
             registerSection.classList.add("show");
+
             registerForm.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
