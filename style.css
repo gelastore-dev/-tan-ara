@@ -1,0 +1,425 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background-color: #111214;
+    color: #ffffff;
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    min-height: 85px;
+    background-color: #1c1d20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    border-bottom: 1px solid #333;
+}
+
+.logo h1 {
+    color: #f28c28;
+    font-size: 28px;
+}
+
+.logo span {
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f28c28;
+}
+
+/* Main */
+
+main {
+    padding: 50px 7%;
+}
+
+#home {
+    min-height: 350px;
+    background: linear-gradient(135deg, #292a2e, #17181a);
+    border: 1px solid #383838;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+#home h2 {
+    color: #f28c28;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+#home p {
+    color: #cccccc;
+    font-size: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #home h2 {
+        font-size: 21px;
+    }
+
+}
+
+/* Dashboard */
+
+#dashboard {
+    margin-top: 40px;
+}
+
+#dashboard > h2 {
+    color: #f28c28;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #1c1d20;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.stat-card h3 {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.stat-card p {
+    color: #f28c28;
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+.register-box {
+    margin-top: 30px;
+    background-color: #1c1d20;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #333;
+}
+
+.register-box h3 {
+    margin-bottom: 12px;
+}
+
+.register-box p {
+    color: #aaaaaa;
+    margin-bottom: 20px;
+}
+
+#registerBtn {
+    background-color: #f28c28;
+    color: #111;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#registerBtn:hover {
+    background-color: #ffab52;
+}
+
+@media (max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Register Form */
+
+.register-section {
+    display: none;
+    margin-top: 35px;
+    background-color: #1c1d20;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.register-section h2 {
+    color: #f28c28;
+    margin-bottom: 25px;
+}
+
+#registerForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: #cccccc;
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+    background-color: #111214;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    outline: none;
+}
+
+#registerForm button {
+    background-color: #f28c28;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    #registerForm {
+        grid-template-columns: 1fr;
+    }
+}
+.register-section.show {
+    display: block;
+}
+.members-section {
+    margin-top: 35px;
+    background-color: #1c1d20;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.members-section h2 {
+    color: #f28c28;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #383838;
+}
+
+th {
+    color: #f28c28;
+    background-color: #252629;
+}
+
+td {
+    color: #ddd;
+}
+body {
+    background: #F7F1E7;
+    color: #493B30;
+}
+
+header {
+    background: #FFFCF7;
+    border-bottom: 1px solid #E5D7C5;
+}
+
+.logo h1,
+#home h2,
+#dashboard > h2,
+.register-section h2,
+.members-section h2 {
+    color: #80634A;
+}
+
+.logo span,
+nav a {
+    color: #80634A;
+}
+
+nav a:hover {
+    color: #B18A65;
+}
+
+#home {
+    background: linear-gradient(135deg, #F0E5D5, #FFFCF7);
+    border: 1px solid #E5D7C5;
+}
+
+#home p {
+    color: #766454;
+}
+
+.stat-card,
+.register-box,
+.register-section,
+.members-section {
+    background: #FFFCF7;
+    border: 1px solid #E5D7C5;
+}
+
+.stat-card h3,
+.register-box p {
+    color: #806F5D;
+}
+
+.stat-card p {
+    color: #80634A;
+}
+
+#registerBtn,
+#registerForm button {
+    background: #80634A;
+    color: white;
+}
+
+.form-group input,
+.form-group select {
+    background: #F7F1E7;
+    color: #493B30;
+    border: 1px solid #DDCBB5;
+}
+
+.form-group label {
+    color: #6B5948;
+}
+
+th {
+    background: #EDE1D1;
+    color: #604A36;
+}
+
+td {
+    color: #493B30;
+}
+
+th, td {
+    border-bottom: 1px solid #E5D7C5;
+}
+.renew-btn {
+    background-color: #80634A;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-family: Tahoma;
+}
+
+.renew-btn:hover {
+    background-color: #5D4937;
+}
+#attendance {
+    margin-top: 30px;
+    padding: 25px;
+    background: #FFFCF7;
+    border: 1px solid #E5D7C5;
+    border-radius: 12px;
+}
+
+#attendanceMember {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    margin: 15px 0;
+    border: 1px solid #E5D7C5;
+    border-radius: 8px;
+    background: #F7F1E7;
+}
+
+#attendanceGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#attendanceGrid input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 5px;
+    border: 1px solid #E5D7C5;
+    border-radius: 8px;
+    background: #F7F1E7;
+    box-sizing: border-box;
+}
+
+#saveAttendance {
+    background: #80634A;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #attendanceGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+#attendanceStatus {
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #EDE1D1;
+    color: #80634A;
+    font-weight: bold;
+}

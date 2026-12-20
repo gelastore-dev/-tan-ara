@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>باشگاه بدنسازی تن آرا</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>تن آرا</h1>
+            <span>باشگاه بدنسازی</span>
+        </div>
+
+        <nav>
+            <a href="#home">صفحه اصلی</a>
+            <a href="#register">ثبت نام</a>
+            <a href="#members">شاگردان</a>
+            <a href="#attendance">حضور و غیاب</a>
+            <a href="#history">سوابق اشتراک</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- صفحه اصلی -->
+        <section id="home">
+            <h2>به پنل مدیریت تن آرا خوش آمدید</h2>
+            <p>مدیریت ثبت نام، جلسات و شهریه شاگردان</p>
+        </section>
+
+        <!-- داشبورد -->
+        <section id="dashboard">
+
+            <h2>داشبورد مدیریت</h2>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>کل شاگردان</h3>
+                    <p id="totalMembers">۰</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>شاگردان فعال</h3>
+                    <p id="activeMembers">۰</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>شهریه پرداخت‌نشده</h3>
+                    <p id="unpaidMembers">۰</p>
+                </div>
+
+            </div>
+
+            <div class="register-box">
+                <h3>مدیریت ثبت‌نام</h3>
+                <p>برای ثبت شاگرد جدید از دکمه زیر استفاده کنید.</p>
+
+                <button id="registerBtn">
+                    + ثبت شاگرد جدید
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ثبت نام -->
+        <section id="register" class="register-section">
+
+            <h2>ثبت نام شاگرد جدید</h2>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">نام و نام خانوادگی</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="نام شاگرد"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">شماره تماس</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="شماره تماس"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="plan">نوع اشتراک</label>
+                    <select id="plan">
+                        <option value="8">۸ جلسه</option>
+                        <option value="12">۱۲ جلسه</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">مبلغ شهریه (تومان)</label>
+                    <input
+                        type="number"
+                        id="price"
+                        placeholder="مبلغ شهریه"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="startDate">تاریخ شروع</label>
+                    <input
+                        type="date"
+                        id="startDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="payment">وضعیت پرداخت</label>
+                    <select id="payment">
+                        <option value="paid">پرداخت شده با کارت‌خوان</option>
+                        <option value="unpaid">پرداخت نشده</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    ثبت اطلاعات شاگرد
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- فهرست شاگردان -->
+        <section id="members" class="members-section">
+
+            <h2>فهرست شاگردان</h2>
+
+<input
+    type="text"
+    id="memberSearch"
+    placeholder="جست‌وجو بر اساس نام یا شماره تماس..."
+>
+
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>نام و نام خانوادگی</th>
+                            <th>شماره تماس</th>
+                            <th>نوع اشتراک</th>
+                            <th>شهریه</th>
+                            <th>وضعیت پرداخت</th>
+                            <th>تاریخ شروع</th>
+                            <th>وضعیت اشتراک</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="membersList">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- حضور و غیاب -->
+        <section id="attendance">
+
+            <h2>حضور و غیاب شاگردان</h2>
+
+            <label for="attendanceMember">
+                انتخاب شاگرد:
+            </label>
+
+            <select id="attendanceMember">
+                <option value="">انتخاب شاگرد</option>
+            </select>
+
+            <div id="attendanceGrid"></div>
+
+            <p id="attendanceStatus"></p>
+
+            <button id="saveAttendance">
+                ثبت تاریخ‌ها
+            </button>
+
+        </section>
+
+        <!-- سوابق اشتراک -->
+        <section id="history" class="members-section">
+
+            <h2>سوابق اشتراک شاگردان</h2>
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>نام شاگرد</th>
+                            <th>تاریخ شروع</th>
+                            <th>نوع اشتراک</th>
+                            <th>مبلغ شهریه</th>
+                            <th>وضعیت پرداخت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyList">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
