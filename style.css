@@ -488,3 +488,504 @@ tr:hover td {
     }
 
 }
+/* طراحی جدید کارت های داشبورد */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 125px;
+    padding: 22px;
+    background: #FFFCF8;
+    border: 1px solid #E8DED2;
+    border-radius: 18px;
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(70, 50, 30, 0.09);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0E5D5;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.card-info h3 {
+    color: #806F5D;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.card-info p {
+    color: #65472F;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== هدر حرفه‌ای تن آرا ===== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 252, 248, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 7%;
+    box-shadow: 0 4px 18px rgba(70, 50, 30, 0.06);
+}
+
+.logo h1 {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    margin-top: 2px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+nav a:hover {
+    background: #F0E5D5;
+    color: #60442E;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    header {
+        position: relative;
+        padding: 18px 12px;
+    }
+}
+/* ===== جدول حرفه‌ای تن آرا ===== */
+
+.table-container {
+    margin-top: 20px;
+    border-radius: 14px;
+    border: 1px solid #E8DED2;
+    box-shadow: 0 4px 15px rgba(70, 50, 30, 0.04);
+}
+
+table {
+    background: #FFFCF8;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+th {
+    background: #EDE3D8;
+    color: #65472F;
+    font-weight: bold;
+    white-space: nowrap;
+    padding: 16px 13px;
+}
+
+td {
+    padding: 15px 13px;
+    color: #493B30;
+    border-bottom: 1px solid #EEE7DF;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover td {
+    background: #F7F1E7;
+}
+
+/* جستجوی شاگردان */
+
+#memberSearch {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 0 15px;
+    padding: 13px 15px;
+    background: #F7F1E7;
+    border: 1px solid #DDCBB5;
+    border-radius: 10px;
+    font-family: Tahoma;
+}
+
+#memberSearch:focus {
+    border-color: #947457;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(148, 116, 87, 0.12);
+}
+
+/* دکمه های عملیات */
+
+.renew-btn {
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+/* اسکرول جدول */
+
+.table-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #CBB69E;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #F3EDE5;
+}
+/* ===== حضور و غیاب حرفه ای ===== */
+
+#attendance {
+    background: #FFFCF8;
+    border: 1px solid #E8DED2;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(70, 50, 30, 0.04);
+}
+
+#attendance h2 {
+    color: #72543D;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#attendance label {
+    display: block;
+    color: #80634A;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#attendanceMember {
+    max-width: 400px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: #F7F1E7;
+    border: 1px solid #DDCBB5;
+    font-family: Tahoma;
+}
+
+#attendanceGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin: 25px 0;
+}
+
+#attendanceGrid input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 7px;
+    text-align: center;
+    border-radius: 10px;
+    background: #F7F1E7;
+    border: 1px solid #DDCBB5;
+    color: #493B30;
+}
+
+#attendanceGrid input:focus {
+    border-color: #947457;
+    box-shadow: 0 0 0 3px rgba(148, 116, 87, 0.12);
+}
+
+#attendanceGrid input:disabled {
+    background: #EDE7DF;
+    color: #9B8B7B;
+    cursor: not-allowed;
+}
+
+#attendanceStatus {
+    background: #F0E5D5;
+    color: #72543D;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+#saveAttendance {
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    #attendanceGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}/* ===== فرم ثبت نام حرفه ای ===== */
+
+.register-section {
+    background: #FFFCF8;
+    border: 1px solid #E8DED2;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(70, 50, 30, 0.04);
+}
+
+.register-section h2 {
+    color: #72543D;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    gap: 12px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #72543D;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 45px;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    background: #FFFFFF;
+    border-color: #947457;
+}
+
+/* ===== سوابق اشتراک ===== */
+
+#history {
+    margin-top: 35px;
+}
+
+#history h2 {
+    color: #72543D;
+    margin-bottom: 20px;
+}
+
+/* ===== دکمه ها ===== */
+
+#registerForm button,
+#registerBtn,
+#saveAttendance {
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#registerForm button:hover,
+#registerBtn:hover,
+#saveAttendance:hover {
+    background: #624831;
+    box-shadow: 0 5px 12px rgba(70, 50, 30, 0.15);
+}
+/* ===== گزارش مالی ===== */
+
+#finance {
+    margin-top: 30px;
+}
+
+#finance h2 {
+    color: #72543D;
+    margin-bottom: 20px;
+}
+
+.finance-box {
+    background: #FFFCF8;
+    border: 1px solid #E8DED2;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.finance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.finance-header h3 {
+    color: #72543D;
+    margin-bottom: 8px;
+}
+
+.finance-header p {
+    color: #998875;
+    font-size: 13px;
+}
+
+.finance-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.finance-filter label {
+    color: #72543D;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.finance-filter input {
+    padding: 10px;
+    border: 1px solid #E8DED2;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #65472F;
+}
+
+.finance-result {
+    background: #F5EFE7;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+}
+
+.finance-result span {
+    color: #806F5D;
+    font-size: 14px;
+}
+
+.finance-result p {
+    color: #65472F;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.finance-result small {
+    color: #998875;
+}
+
+@media (max-width: 550px) {
+    .finance-box {
+        padding: 18px;
+    }
+
+    .finance-header {
+        align-items: stretch;
+    }
+}
+/* ===== پنجره پرونده شاگرد ===== */
+
+.member-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 40, 30, 0.45);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.member-modal.show {
+    display: flex;
+}
+
+.member-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #FFFCF8;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+.member-modal-content h2 {
+    color: #72543D;
+    margin-bottom: 25px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    border: none;
+    background: #F0E5D5;
+    color: #72543D;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#memberDetails {
+    color: #65472F;
+    line-height: 2;
+}
+
+@media (max-width: 550px) {
+    .member-modal-content {
+        padding: 22px;
+    }
+}
+/* ===== جزئیات پرونده شاگرد ===== */
+
+.member-name {
+    color: #80634A;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.member-name:hover {
+    color: #A07852;
+    text-decoration: underline;
+}
+
+.profile-subscription {
+    background: #F7F1E9;
+    border: 1px solid #E8DED2;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-top: 15px;
+}
+
+.profile-subscription p {
+    margin: 5px 0;
+    font-size: 14px;
+}

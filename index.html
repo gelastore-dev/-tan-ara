@@ -37,48 +37,65 @@
         </section>
 
         <!-- داشبورد -->
-        <section id="dashboard">
+        <!-- داشبورد -->
+<section id="dashboard">
 
-            <h2>داشبورد مدیریت</h2>
+    <h2>داشبورد مدیریت</h2>
 
-            <div class="stats">
+    <div class="stats">
 
-                <div class="stat-card">
-                    <h3>کل شاگردان</h3>
-                    <p id="totalMembers">۰</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>شاگردان فعال</h3>
-                    <p id="activeMembers">۰</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>شهریه پرداخت‌نشده</h3>
-                    <p id="unpaidMembers">۰</p>
-                </div>
-                <div class="stat-card">
-    <h3>مجموع دریافتی</h3>
-    <p id="totalIncome">۰ تومان</p>
-</div>
-
-<div class="stat-card">
-    <h3>مجموع بدهی‌ها</h3>
-    <p id="totalDebt">۰ تومان</p>
-</div>
-
+        <div class="stat-card">
+            <div class="card-icon">👥</div>
+            <div class="card-info">
+                <h3>کل شاگردان</h3>
+                <p id="totalMembers">۰</p>
             </div>
+        </div>
 
-            <div class="register-box">
-                <h3>مدیریت ثبت‌نام</h3>
-                <p>برای ثبت شاگرد جدید از دکمه زیر استفاده کنید.</p>
-
-                <button id="registerBtn">
-                    + ثبت شاگرد جدید
-                </button>
+        <div class="stat-card">
+            <div class="card-icon">🏃</div>
+            <div class="card-info">
+                <h3>شاگردان فعال</h3>
+                <p id="activeMembers">۰</p>
             </div>
+        </div>
 
-        </section>
+        <div class="stat-card">
+            <div class="card-icon">⏳</div>
+            <div class="card-info">
+                <h3>شهریه پرداخت‌نشده</h3>
+                <p id="unpaidMembers">۰</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="card-icon">💰</div>
+            <div class="card-info">
+                <h3>مجموع دریافتی</h3>
+                <p id="totalIncome">۰ تومان</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="card-icon">📊</div>
+            <div class="card-info">
+                <h3>مجموع بدهی‌ها</h3>
+                <p id="totalDebt">۰ تومان</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="register-box">
+        <h3>مدیریت ثبت‌نام</h3>
+        <p>برای ثبت شاگرد جدید از دکمه زیر استفاده کنید.</p>
+
+        <button id="registerBtn">
+            + ثبت شاگرد جدید
+        </button>
+    </div>
+
+</section>
 
         <!-- ثبت نام -->
         <section id="register" class="register-section">
@@ -166,17 +183,15 @@
                 <table>
 
                     <thead>
-                        <tr>
-                            <th>نام و نام خانوادگی</th>
-                            <th>شماره تماس</th>
-                            <th>نوع اشتراک</th>
-                            <th>شهریه</th>
-                            <th>وضعیت پرداخت</th>
-                            <th>تاریخ شروع</th>
-                            <th>وضعیت اشتراک</th>
-                            <th>عملیات</th>
-                        </tr>
-                    </thead>
+    <tr>
+        <th>نام شاگرد</th>
+        <th>تاریخ شروع</th>
+        <th>تعداد جلسات</th>
+        <th>شهریه</th>
+        <th>وضعیت پرداخت</th>
+        <th>تاریخ پرداخت</th>
+    </tr>
+</thead>
 
                     <tbody id="membersList">
                     </tbody>
@@ -208,7 +223,30 @@
             </button>
 
         </section>
+<!-- گزارش مالی ماهانه -->
+<section id="finance">
+    <h2>گزارش مالی</h2>
 
+    <div class="finance-box">
+        <div class="finance-header">
+            <div>
+                <h3>خلاصه درآمد</h3>
+                <p>گزارش پرداخت‌های ماهانه باشگاه</p>
+            </div>
+
+            <div class="finance-filter">
+                <label for="financeMonth">ماه موردنظر</label>
+                <input type="month" id="financeMonth">
+            </div>
+        </div>
+
+        <div class="finance-result">
+            <span>مجموع درآمد این ماه</span>
+            <p id="monthlyIncome">۰ تومان</p>
+            <small id="monthlyPayments">۰ پرداخت ثبت‌شده</small>
+        </div>
+    </div>
+</section>
         <!-- سوابق اشتراک -->
         <section id="history" class="members-section">
 
@@ -238,6 +276,19 @@
     </main>
 
     <script src="script.js"></script>
+<!-- پنجره پرونده شاگرد -->
+<div id="memberModal" class="member-modal">
 
+    <div class="member-modal-content">
+
+        <button id="closeMemberModal" class="close-modal">×</button>
+
+        <h2>پرونده شاگرد</h2>
+
+        <div id="memberDetails"></div>
+
+    </div>
+
+</div>
 </body>
 </html>

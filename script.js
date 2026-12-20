@@ -8,6 +8,11 @@ let memberSearch = document.getElementById("memberSearch");
 
 let totalIncome = document.getElementById("totalIncome");
 let totalDebt = document.getElementById("totalDebt");
+let financeMonth = document.getElementById("financeMonth");
+let monthlyIncome = document.getElementById("monthlyIncome");
+let memberModal = document.getElementById("memberModal");
+let memberDetails = document.getElementById("memberDetails");
+let closeMemberModal = document.getElementById("closeMemberModal");
 
 let members = JSON.parse(localStorage.getItem("members")) || [];
 let subscriptions = JSON.parse(localStorage.getItem("subscriptions")) || [];
@@ -159,7 +164,28 @@ function updateDashboard() {
     totalDebt.textContent =
         debt.toLocaleString("fa-IR") + " تومان";
 }
+// محاسبه درآمد ماهانه
+function updateMonthlyIncome() {
+    if (!financeMonth.value) {
+        financeMonth.value = dateToISO(new Date()).slice(0, 7);
+    }
 
+    let selectedMonth = financeMonth.value;
+    let income = 0;
+
+    subscriptions.forEach(function(subscription) {
+        if (
+            subscription.payment === "paid" &&
+            subscription.paymentDate &&
+            subscription.paymentDate.startsWith(selectedMonth)
+        ) {
+            income += Number(subscription.price) || 0;
+        }
+    });
+
+    monthlyIncome.textContent =
+        income.toLocaleString("fa-IR") + " تومان";
+}
 // باز و بسته کردن فرم ثبت شاگرد
 registerBtn.addEventListener("click", function() {
     editingMemberId = null;
@@ -168,7 +194,70 @@ registerBtn.addEventListener("click", function() {
 
     registerSection.classList.toggle("show");
 });
+// نمایش پرونده شاگرد
+function showMemberProfile(member) {
+    memberDetails.innerHTML = "";
 
+    let title = document.createElement("h3");
+    title.textContent = member.fullName;
+    memberDetails.appendChild(title);
+
+    let phone = document.createElement("p");
+    phone.textContent = "شماره تماس: " + member.phone;
+    memberDetails.appendChild(phone);
+
+    let heading = document.createElement("h3");
+    heading.textContent = "سوابق اشتراک";
+    memberDetails.appendChild(heading);
+
+    let memberSubscriptions = subscriptions.filter(function(subscription) {
+        return subscription.memberId === member.id;
+    });
+
+    memberSubscriptions.sort(function(a, b) {
+        return b.startDate.localeCompare(a.startDate);
+    });
+
+    if (memberSubscriptions.length === 0) {
+        let message = document.createElement("p");
+        message.textContent = "هنوز اشتراکی ثبت نشده است.";
+        memberDetails.appendChild(message);
+    }
+
+    memberSubscriptions.forEach(function(subscription) {
+        let item = document.createElement("div");
+        item.className = "profile-subscription";
+
+        let details = [
+            "تاریخ شروع: " + formatDate(subscription.startDate),
+            "تعداد جلسات: " + subscription.plan,
+            "شهریه: " + Number(subscription.price).toLocaleString("fa-IR") + " تومان",
+            "وضعیت پرداخت: " + (subscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده"),
+            "تاریخ پرداخت: " + (subscription.paymentDate ? formatDate(subscription.paymentDate) : "-")
+        ];
+
+        details.forEach(function(detail) {
+            let paragraph = document.createElement("p");
+            paragraph.textContent = detail;
+            item.appendChild(paragraph);
+        });
+
+        memberDetails.appendChild(item);
+    });
+
+    memberModal.classList.add("show");
+}
+// بستن پنجره پرونده
+closeMemberModal.addEventListener("click", function() {
+    memberModal.classList.remove("show");
+});
+
+// بستن با کلیک روی فضای بیرون پنجره
+memberModal.addEventListener("click", function(event) {
+    if (event.target === memberModal) {
+        memberModal.classList.remove("show");
+    }
+});
 // نمایش شاگردان و سوابق
 function displayMembers() {
     membersList.innerHTML = "";
@@ -230,11 +319,19 @@ function displayMembers() {
             status
         ];
 
-        values.forEach(function(value) {
-            let cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
+        values.forEach(function(value, index) {
+    let cell = document.createElement("td");
+    cell.textContent = value;
+
+    if (index === 0) {
+        cell.classList.add("member-name");
+        cell.addEventListener("click", function() {
+            showMemberProfile(member);
         });
+    }
+
+    row.appendChild(cell);
+});
 
         let actionCell = document.createElement("td");
 
@@ -289,25 +386,60 @@ function displayMembers() {
         membersList.appendChild(row);
 
         // نمایش سوابق اشتراک
-        memberSubscriptions.forEach(function(subscription) {
-            let historyRow = document.createElement("tr");
+        // نمایش سوابق اشتراک
+memberSubscriptions.forEach(function(subscription) {
+    let historyRow = document.createElement("tr");
 
-            let historyValues = [
-                member.fullName,
-                formatDate(subscription.startDate),
-                subscription.plan + " جلسه",
-                Number(subscription.price).toLocaleString("fa-IR") + " تومان",
-                subscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده"
-            ];
+    let historyValues = [
+        member.fullName,
+        formatDate(subscription.startDate),
+        subscription.plan + " جلسه",
+        Number(subscription.price).toLocaleString("fa-IR") + " تومان",
+        subscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده",
+        subscription.paymentDate ? formatDate(subscription.paymentDate) : "-"
+    ];
 
-            historyValues.forEach(function(value) {
-                let cell = document.createElement("td");
-                cell.textContent = value;
-                historyRow.appendChild(cell);
-            });
+    historyValues.forEach(function(value) {
+        let cell = document.createElement("td");
+        cell.textContent = value;
+        historyRow.appendChild(cell);
+    });
 
-            historyList.appendChild(historyRow);
+    // دکمه ثبت پرداخت
+    let actionCell = document.createElement("td");
+
+    if (subscription.payment !== "paid") {
+        let paymentBtn = document.createElement("button");
+        paymentBtn.textContent = "ثبت پرداخت";
+        paymentBtn.className = "renew-btn";
+
+        paymentBtn.addEventListener("click", function() {
+            let confirmPayment = confirm("آیا شهریه این اشتراک پرداخت شده است؟");
+
+            if (!confirmPayment) return;
+
+            subscription.payment = "paid";
+            subscription.paymentDate = dateToISO(new Date());
+
+            localStorage.setItem(
+                "subscriptions",
+                JSON.stringify(subscriptions)
+            );
+
+            displayMembers();
+            updateDashboard();
+
+            alert("پرداخت با موفقیت ثبت شد.");
         });
+
+        actionCell.appendChild(paymentBtn);
+    } else {
+        actionCell.textContent = "-";
+    }
+
+    historyRow.appendChild(actionCell);
+    historyList.appendChild(historyRow);
+});
     });
 }
 
@@ -366,15 +498,18 @@ registerForm.addEventListener("submit", function(event) {
     }
 
     // ساخت اشتراک جدید
-    let newSubscription = {
-        id: Date.now() + 1,
-        memberId: member.id,
-        plan: document.getElementById("plan").value,
-        price: document.getElementById("price").value,
-        startDate: document.getElementById("startDate").value,
-        payment: document.getElementById("payment").value,
-        attendance: Array(20).fill("")
-    };
+    let paymentStatus = document.getElementById("payment").value;
+
+let newSubscription = {
+    id: Date.now() + 1,
+    memberId: member.id,
+    plan: document.getElementById("plan").value,
+    price: document.getElementById("price").value,
+    startDate: document.getElementById("startDate").value,
+    payment: paymentStatus,
+    paymentDate: paymentStatus === "paid" ? dateToISO(new Date()) : "",
+    attendance: Array(20).fill("")
+};
 
     subscriptions.push(newSubscription);
 
@@ -547,3 +682,9 @@ memberSearch.addEventListener("input", function() {
 displayAttendanceMembers();
 displayMembers();
 updateDashboard();
+updateMonthlyIncome();
+
+// تغییر ماه گزارش مالی
+financeMonth.addEventListener("change", function() {
+    updateMonthlyIncome();
+});
