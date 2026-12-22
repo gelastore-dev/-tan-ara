@@ -989,3 +989,57 @@ tbody tr:hover td {
     margin: 5px 0;
     font-size: 14px;
 }
+/* بخش رشته‌های باشگاه */
+
+#disciplines {
+    margin-top: 30px;
+}
+
+#disciplines h2 {
+    color: #72543D;
+    margin-bottom: 12px;
+}
+
+.discipline-description {
+    color: #998875;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.discipline-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.discipline-item {
+    background: #FFFCF8;
+    border: 1px solid #E8DED2;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.discipline-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(114, 84, 61, 0.10);
+}
+
+.discipline-item h3 {
+    color: #72543D;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.discipline-item p {
+    color: #998875;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .discipline-list {
+        grid-template-columns: 1fr;
+    }
+}
