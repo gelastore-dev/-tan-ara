@@ -9,6 +9,7 @@ let memberSearch = document.getElementById("memberSearch");
 let totalIncome = document.getElementById("totalIncome");
 let totalDebt = document.getElementById("totalDebt");
 let financeMonth = document.getElementById("financeMonth");
+let financeYear = document.getElementById("financeYear");
 let monthlyIncome = document.getElementById("monthlyIncome");
 let memberModal = document.getElementById("memberModal");
 let memberDetails = document.getElementById("memberDetails");
@@ -29,11 +30,17 @@ subscriptions = subscriptions.map(function(subscription) {
 });
 
 // تبدیل تاریخ
+// نمایش تاریخ شمسی با نام ماه فارسی
 function formatDate(date) {
     if (!date) return "-";
 
-    let dateParts = date.split("-");
-    return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+    let gregorianDate = new Date(date + "T12:00:00");
+
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }).format(gregorianDate);
 }
 
 // تبدیل تاریخ به فرمت ذخیره‌سازی
@@ -165,26 +172,81 @@ function updateDashboard() {
         debt.toLocaleString("fa-IR") + " تومان";
 }
 // محاسبه درآمد ماهانه
-function updateMonthlyIncome() {
-    if (!financeMonth.value) {
-        financeMonth.value = dateToISO(new Date()).slice(0, 7);
+// گرفتن سال و ماه شمسی از تاریخ
+function getJalaliYearMonth(dateString) {
+
+    let date = new Date(dateString + "T12:00:00");
+
+    let parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+        year: "numeric",
+        month: "2-digit"
+    }).formatToParts(date);
+
+    return {
+        year: parts.find(part => part.type === "year").value,
+        month: parts.find(part => part.type === "month").value.padStart(2, "0")
+    };
+}
+
+
+// تنظیم سال و ماه پیش‌فرض گزارش مالی
+function setupFinanceYear() {
+
+    let currentDate = getJalaliYearMonth(dateToISO(new Date()));
+    let currentYear = Number(currentDate.year);
+
+    financeYear.innerHTML = '<option value="">انتخاب سال</option>';
+
+    for (let year = currentYear - 3; year <= currentYear + 1; year++) {
+
+        let option = document.createElement("option");
+
+        option.value = String(year);
+        option.textContent = Number(year).toLocaleString("fa-IR");
+
+        financeYear.appendChild(option);
     }
 
+    financeYear.value = currentDate.year;
+    financeMonth.value = currentDate.month;
+}
+
+
+// محاسبه درآمد ماهانه بر اساس تقویم شمسی
+function updateMonthlyIncome() {
+
     let selectedMonth = financeMonth.value;
+    let selectedYear = financeYear.value;
+
     let income = 0;
+    let paymentCount = 0;
 
     subscriptions.forEach(function(subscription) {
+
         if (
             subscription.payment === "paid" &&
-            subscription.paymentDate &&
-            subscription.paymentDate.startsWith(selectedMonth)
+            subscription.paymentDate
         ) {
-            income += Number(subscription.price) || 0;
+
+            let paymentDate = getJalaliYearMonth(subscription.paymentDate);
+
+            if (
+                paymentDate.month === selectedMonth &&
+                paymentDate.year === selectedYear
+            ) {
+
+                income += Number(subscription.price) || 0;
+                paymentCount++;
+            }
         }
+
     });
 
     monthlyIncome.textContent =
         income.toLocaleString("fa-IR") + " تومان";
+
+    monthlyPayments.textContent =
+        paymentCount.toLocaleString("fa-IR") + " پرداخت ثبت‌شده";
 }
 // باز و بسته کردن فرم ثبت شاگرد
 registerBtn.addEventListener("click", function() {
@@ -684,7 +746,13 @@ displayMembers();
 updateDashboard();
 updateMonthlyIncome();
 
-// تغییر ماه گزارش مالی
+setupFinanceYear();
+updateMonthlyIncome();
+
 financeMonth.addEventListener("change", function() {
+    updateMonthlyIncome();
+});
+
+financeYear.addEventListener("change", function() {
     updateMonthlyIncome();
 });

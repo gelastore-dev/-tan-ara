@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -24,6 +23,7 @@
             <a href="#register">ثبت نام</a>
             <a href="#members">شاگردان</a>
             <a href="#attendance">حضور و غیاب</a>
+            <a href="#finance">گزارش مالی</a>
             <a href="#history">سوابق اشتراک</a>
         </nav>
     </header>
@@ -37,65 +37,64 @@
         </section>
 
         <!-- داشبورد -->
-        <!-- داشبورد -->
-<section id="dashboard">
+        <section id="dashboard">
 
-    <h2>داشبورد مدیریت</h2>
+            <h2>داشبورد مدیریت</h2>
 
-    <div class="stats">
+            <div class="stats">
 
-        <div class="stat-card">
-            <div class="card-icon">👥</div>
-            <div class="card-info">
-                <h3>کل شاگردان</h3>
-                <p id="totalMembers">۰</p>
+                <div class="stat-card">
+                    <div class="card-icon">👥</div>
+                    <div class="card-info">
+                        <h3>کل شاگردان</h3>
+                        <p id="totalMembers">۰</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">🏃</div>
+                    <div class="card-info">
+                        <h3>شاگردان فعال</h3>
+                        <p id="activeMembers">۰</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">⏳</div>
+                    <div class="card-info">
+                        <h3>شهریه پرداخت‌نشده</h3>
+                        <p id="unpaidMembers">۰</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">💰</div>
+                    <div class="card-info">
+                        <h3>مجموع دریافتی</h3>
+                        <p id="totalIncome">۰ تومان</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-info">
+                        <h3>مجموع بدهی‌ها</h3>
+                        <p id="totalDebt">۰ تومان</p>
+                    </div>
+                </div>
+
             </div>
-        </div>
 
-        <div class="stat-card">
-            <div class="card-icon">🏃</div>
-            <div class="card-info">
-                <h3>شاگردان فعال</h3>
-                <p id="activeMembers">۰</p>
+            <div class="register-box">
+                <h3>مدیریت ثبت‌نام</h3>
+                <p>برای ثبت شاگرد جدید از دکمه زیر استفاده کنید.</p>
+
+                <button id="registerBtn">
+                    + ثبت شاگرد جدید
+                </button>
             </div>
-        </div>
 
-        <div class="stat-card">
-            <div class="card-icon">⏳</div>
-            <div class="card-info">
-                <h3>شهریه پرداخت‌نشده</h3>
-                <p id="unpaidMembers">۰</p>
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="card-icon">💰</div>
-            <div class="card-info">
-                <h3>مجموع دریافتی</h3>
-                <p id="totalIncome">۰ تومان</p>
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="card-icon">📊</div>
-            <div class="card-info">
-                <h3>مجموع بدهی‌ها</h3>
-                <p id="totalDebt">۰ تومان</p>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="register-box">
-        <h3>مدیریت ثبت‌نام</h3>
-        <p>برای ثبت شاگرد جدید از دکمه زیر استفاده کنید.</p>
-
-        <button id="registerBtn">
-            + ثبت شاگرد جدید
-        </button>
-    </div>
-
-</section>
+        </section>
 
         <!-- ثبت نام -->
         <section id="register" class="register-section">
@@ -172,26 +171,25 @@
 
             <h2>فهرست شاگردان</h2>
 
-<input
-    type="text"
-    id="memberSearch"
-    placeholder="جست‌وجو بر اساس نام یا شماره تماس..."
->
-
+            <input
+                type="text"
+                id="memberSearch"
+                placeholder="جست‌وجو بر اساس نام یا شماره تماس..."
+            >
 
             <div class="table-container">
                 <table>
 
                     <thead>
-    <tr>
-        <th>نام شاگرد</th>
-        <th>تاریخ شروع</th>
-        <th>تعداد جلسات</th>
-        <th>شهریه</th>
-        <th>وضعیت پرداخت</th>
-        <th>تاریخ پرداخت</th>
-    </tr>
-</thead>
+                        <tr>
+                            <th>نام شاگرد</th>
+                            <th>تاریخ شروع</th>
+                            <th>تعداد جلسات</th>
+                            <th>شهریه</th>
+                            <th>وضعیت پرداخت</th>
+                            <th>تاریخ پرداخت</th>
+                        </tr>
+                    </thead>
 
                     <tbody id="membersList">
                     </tbody>
@@ -223,30 +221,61 @@
             </button>
 
         </section>
-<!-- گزارش مالی ماهانه -->
-<section id="finance">
-    <h2>گزارش مالی</h2>
 
-    <div class="finance-box">
-        <div class="finance-header">
-            <div>
-                <h3>خلاصه درآمد</h3>
-                <p>گزارش پرداخت‌های ماهانه باشگاه</p>
+        <!-- گزارش مالی ماهانه -->
+        <section id="finance">
+
+            <h2>گزارش مالی</h2>
+
+            <div class="finance-box">
+
+                <div class="finance-header">
+
+                    <div>
+                        <h3>خلاصه درآمد</h3>
+                        <p>گزارش پرداخت‌های ماهانه باشگاه</p>
+                    </div>
+
+                    <div class="finance-filter">
+
+                        <label for="financeMonth">ماه موردنظر</label>
+
+                        <select id="financeMonth">
+                            <option value="">انتخاب ماه</option>
+                            <option value="01">فروردین</option>
+                            <option value="02">اردیبهشت</option>
+                            <option value="03">خرداد</option>
+                            <option value="04">تیر</option>
+                            <option value="05">مرداد</option>
+                            <option value="06">شهریور</option>
+                            <option value="07">مهر</option>
+                            <option value="08">آبان</option>
+                            <option value="09">آذر</option>
+                            <option value="10">دی</option>
+                            <option value="11">بهمن</option>
+                            <option value="12">اسفند</option>
+                        </select>
+
+                        <label for="financeYear">سال موردنظر</label>
+
+                        <select id="financeYear">
+                            <option value="">انتخاب سال</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="finance-result">
+                    <span>مجموع درآمد این ماه</span>
+                    <p id="monthlyIncome">۰ تومان</p>
+                    <small id="monthlyPayments">۰ پرداخت ثبت‌شده</small>
+                </div>
+
             </div>
 
-            <div class="finance-filter">
-                <label for="financeMonth">ماه موردنظر</label>
-                <input type="month" id="financeMonth">
-            </div>
-        </div>
+        </section>
 
-        <div class="finance-result">
-            <span>مجموع درآمد این ماه</span>
-            <p id="monthlyIncome">۰ تومان</p>
-            <small id="monthlyPayments">۰ پرداخت ثبت‌شده</small>
-        </div>
-    </div>
-</section>
         <!-- سوابق اشتراک -->
         <section id="history" class="members-section">
 
@@ -275,20 +304,22 @@
 
     </main>
 
-    <script src="script.js"></script>
-<!-- پنجره پرونده شاگرد -->
-<div id="memberModal" class="member-modal">
+    <!-- پنجره پرونده شاگرد -->
+    <div id="memberModal" class="member-modal">
 
-    <div class="member-modal-content">
+        <div class="member-modal-content">
 
-        <button id="closeMemberModal" class="close-modal">×</button>
+            <button id="closeMemberModal" class="close-modal">×</button>
 
-        <h2>پرونده شاگرد</h2>
+            <h2>پرونده شاگرد</h2>
 
-        <div id="memberDetails"></div>
+            <div id="memberDetails"></div>
+
+        </div>
 
     </div>
 
-</div>
+    <script src="script.js"></script>
+
 </body>
 </html>
