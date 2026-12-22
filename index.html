@@ -8,6 +8,7 @@
     <title>باشگاه بدنسازی تن آرا</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
 </head>
 
 <body>
@@ -24,8 +25,8 @@
             <a href="#members">شاگردان</a>
             <a href="#attendance">حضور و غیاب</a>
             <a href="#finance">گزارش مالی</a>
-            <a href="#history">سوابق اشتراک</a>
             <a href="#disciplines">رشته‌های باشگاه</a>
+            <a href="#history">سوابق اشتراک</a>
         </nav>
     </header>
 
@@ -125,9 +126,21 @@
 
                 <div class="form-group">
                     <label for="plan">نوع اشتراک</label>
-                    <select id="plan">
+                    <select id="plan" required>
                         <option value="8">۸ جلسه</option>
                         <option value="12">۱۲ جلسه</option>
+                    </select>
+                </div>
+
+                <!-- انتخاب رشته -->
+                <div class="form-group">
+                    <label for="discipline">رشته ورزشی</label>
+
+                    <select id="discipline" required>
+                        <option value="">انتخاب رشته</option>
+                        <option value="TRX">TRX</option>
+                        <option value="فانکشنال">فانکشنال</option>
+                        <option value="پیلاتس">پیلاتس</option>
                     </select>
                 </div>
 
@@ -141,15 +154,21 @@
                         required
                     >
                 </div>
+<div class="form-group">
+    <label for="startDatePicker">تاریخ شروع</label>
+    <input
+        type="text"
+        id="startDatePicker"
+        placeholder="مثلاً ۱۴۰۵/۱۰/۰۱"
+        autocomplete="off"
+        required
+    >
 
-                <div class="form-group">
-                    <label for="startDate">تاریخ شروع</label>
-                    <input
-                        type="date"
-                        id="startDate"
-                        required
-                    >
-                </div>
+    <input
+        type="hidden"
+        id="startDate"
+    >
+</div>
 
                 <div class="form-group">
                     <label for="payment">وضعیت پرداخت</label>
@@ -223,7 +242,7 @@
 
         </section>
 
-        <!-- گزارش مالی ماهانه -->
+        <!-- گزارش مالی -->
         <section id="finance">
 
             <h2>گزارش مالی</h2>
@@ -276,35 +295,37 @@
             </div>
 
         </section>
-<!-- رشته‌های باشگاه -->
-<section id="disciplines">
 
-    <h2>رشته‌های باشگاه تن آرا</h2>
+        <!-- رشته‌های باشگاه -->
+        <section id="disciplines">
 
-    <p class="discipline-description">
-        آشنایی با کلاس‌ها و رشته‌های ورزشی باشگاه
-    </p>
+            <h2>رشته‌های باشگاه تن آرا</h2>
 
-    <div class="discipline-list">
+            <p class="discipline-description">
+                آشنایی با کلاس‌ها و رشته‌های ورزشی باشگاه
+            </p>
 
-        <div class="discipline-item">
-            <h3>TRX</h3>
-            <p>تمرین با بندهای مقاومتی و وزن بدن</p>
-        </div>
+            <div class="discipline-list">
 
-        <div class="discipline-item">
-            <h3>فانکشنال</h3>
-            <p>تمرینات قدرتی و آمادگی جسمانی</p>
-        </div>
+                <div class="discipline-item">
+                    <h3>TRX</h3>
+                    <p>تمرین با بندهای مقاومتی و وزن بدن</p>
+                </div>
 
-        <div class="discipline-item">
-            <h3>پیلاتس</h3>
-            <p>تمرکز بر انعطاف‌پذیری، تعادل و کنترل بدن</p>
-        </div>
+                <div class="discipline-item">
+                    <h3>فانکشنال</h3>
+                    <p>تمرینات قدرتی و آمادگی جسمانی</p>
+                </div>
 
-    </div>
+                <div class="discipline-item">
+                    <h3>پیلاتس</h3>
+                    <p>تمرکز بر انعطاف‌پذیری، تعادل و کنترل بدن</p>
+                </div>
 
-</section>
+            </div>
+
+        </section>
+
         <!-- سوابق اشتراک -->
         <section id="history" class="members-section">
 
@@ -347,7 +368,11 @@
         </div>
 
     </div>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
     <script src="script.js"></script>
 
 </body>

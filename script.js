@@ -8,9 +8,14 @@ let memberSearch = document.getElementById("memberSearch");
 
 let totalIncome = document.getElementById("totalIncome");
 let totalDebt = document.getElementById("totalDebt");
+
 let financeMonth = document.getElementById("financeMonth");
 let financeYear = document.getElementById("financeYear");
 let monthlyIncome = document.getElementById("monthlyIncome");
+let monthlyPayments = document.getElementById("monthlyPayments");
+
+let disciplineInput = document.getElementById("discipline");
+
 let memberModal = document.getElementById("memberModal");
 let memberDetails = document.getElementById("memberDetails");
 let closeMemberModal = document.getElementById("closeMemberModal");
@@ -21,17 +26,21 @@ let subscriptions = JSON.parse(localStorage.getItem("subscriptions")) || [];
 let editingMemberId = null;
 let isEditingDetails = false;
 
-// آماده‌سازی اطلاعات حضور اشتراک‌های قبلی
+
+// آماده‌سازی اطلاعات اشتراک‌های قبلی
 subscriptions = subscriptions.map(function(subscription) {
+
     if (!Array.isArray(subscription.attendance)) {
         subscription.attendance = Array(20).fill("");
     }
+
     return subscription;
 });
 
-// تبدیل تاریخ
-// نمایش تاریخ شمسی با نام ماه فارسی
+
+// تبدیل تاریخ و نمایش شمسی
 function formatDate(date) {
+
     if (!date) return "-";
 
     let gregorianDate = new Date(date + "T12:00:00");
@@ -43,8 +52,10 @@ function formatDate(date) {
     }).format(gregorianDate);
 }
 
+
 // تبدیل تاریخ به فرمت ذخیره‌سازی
 function dateToISO(date) {
+
     let year = date.getFullYear();
     let month = String(date.getMonth() + 1).padStart(2, "0");
     let day = String(date.getDate()).padStart(2, "0");
@@ -52,8 +63,10 @@ function dateToISO(date) {
     return `${year}-${month}-${day}`;
 }
 
+
 // محاسبه تاریخ پایان اشتراک
 function getExpiryDate(startDate) {
+
     let date = new Date(startDate + "T00:00:00");
     let originalDay = date.getDate();
 
@@ -71,8 +84,10 @@ function getExpiryDate(startDate) {
     return date;
 }
 
+
 // بررسی پایان اعتبار
 function isSubscriptionExpired(subscription) {
+
     let expiryDate = getExpiryDate(subscription.startDate);
 
     let today = new Date();
@@ -81,18 +96,22 @@ function isSubscriptionExpired(subscription) {
     return today >= expiryDate;
 }
 
+
 // انتقال اطلاعات قدیمی به ساختار جدید
 members = members.map(function(member, index) {
+
     if (!member.id) {
         member.id = Date.now() + index;
     }
 
     if (member.plan && member.startDate) {
+
         let exists = subscriptions.some(function(subscription) {
             return subscription.memberId === member.id;
         });
 
         if (!exists) {
+
             subscriptions.push({
                 id: Date.now() + index,
                 memberId: member.id,
@@ -100,6 +119,8 @@ members = members.map(function(member, index) {
                 price: member.price,
                 startDate: member.startDate,
                 payment: member.payment,
+                paymentDate: "",
+                discipline: "",
                 attendance: Array(20).fill("")
             });
         }
@@ -112,12 +133,20 @@ members = members.map(function(member, index) {
     };
 });
 
-// ذخیره اطلاعات
-localStorage.setItem("members", JSON.stringify(members));
-localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
 
-// محاسبه آمار داشبورد و گزارش مالی
+// ذخیره اطلاعات
+function saveData() {
+
+    localStorage.setItem("members", JSON.stringify(members));
+    localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
+}
+
+saveData();
+
+
+// محاسبه آمار داشبورد
 function updateDashboard() {
+
     document.getElementById("totalMembers").textContent =
         members.length.toLocaleString("fa-IR");
 
@@ -127,6 +156,7 @@ function updateDashboard() {
     let debt = 0;
 
     members.forEach(function(member) {
+
         let memberSubscriptions = subscriptions.filter(function(subscription) {
             return subscription.memberId === member.id;
         });
@@ -152,8 +182,11 @@ function updateDashboard() {
         }
 
         if (latestSubscription.payment === "paid") {
+
             income += Number(latestSubscription.price) || 0;
+
         } else {
+
             unpaidCount++;
             debt += Number(latestSubscription.price) || 0;
         }
@@ -171,8 +204,9 @@ function updateDashboard() {
     totalDebt.textContent =
         debt.toLocaleString("fa-IR") + " تومان";
 }
-// محاسبه درآمد ماهانه
-// گرفتن سال و ماه شمسی از تاریخ
+
+
+// گرفتن سال و ماه شمسی
 function getJalaliYearMonth(dateString) {
 
     let date = new Date(dateString + "T12:00:00");
@@ -189,7 +223,7 @@ function getJalaliYearMonth(dateString) {
 }
 
 
-// تنظیم سال و ماه پیش‌فرض گزارش مالی
+// تنظیم سال و ماه گزارش مالی
 function setupFinanceYear() {
 
     let currentDate = getJalaliYearMonth(dateToISO(new Date()));
@@ -212,7 +246,7 @@ function setupFinanceYear() {
 }
 
 
-// محاسبه درآمد ماهانه بر اساس تقویم شمسی
+// محاسبه درآمد ماهانه شمسی
 function updateMonthlyIncome() {
 
     let selectedMonth = financeMonth.value;
@@ -239,7 +273,6 @@ function updateMonthlyIncome() {
                 paymentCount++;
             }
         }
-
     });
 
     monthlyIncome.textContent =
@@ -248,16 +281,23 @@ function updateMonthlyIncome() {
     monthlyPayments.textContent =
         paymentCount.toLocaleString("fa-IR") + " پرداخت ثبت‌شده";
 }
+
+
 // باز و بسته کردن فرم ثبت شاگرد
 registerBtn.addEventListener("click", function() {
+
     editingMemberId = null;
     isEditingDetails = false;
+
     registerForm.reset();
 
     registerSection.classList.toggle("show");
 });
+
+
 // نمایش پرونده شاگرد
 function showMemberProfile(member) {
+
     memberDetails.innerHTML = "";
 
     let title = document.createElement("h3");
@@ -281,16 +321,19 @@ function showMemberProfile(member) {
     });
 
     if (memberSubscriptions.length === 0) {
+
         let message = document.createElement("p");
         message.textContent = "هنوز اشتراکی ثبت نشده است.";
         memberDetails.appendChild(message);
     }
 
     memberSubscriptions.forEach(function(subscription) {
+
         let item = document.createElement("div");
         item.className = "profile-subscription";
 
         let details = [
+            "رشته ورزشی: " + (subscription.discipline || "ثبت نشده"),
             "تاریخ شروع: " + formatDate(subscription.startDate),
             "تعداد جلسات: " + subscription.plan,
             "شهریه: " + Number(subscription.price).toLocaleString("fa-IR") + " تومان",
@@ -299,6 +342,7 @@ function showMemberProfile(member) {
         ];
 
         details.forEach(function(detail) {
+
             let paragraph = document.createElement("p");
             paragraph.textContent = detail;
             item.appendChild(paragraph);
@@ -309,25 +353,33 @@ function showMemberProfile(member) {
 
     memberModal.classList.add("show");
 }
-// بستن پنجره پرونده
+
+
+// بستن پرونده
 closeMemberModal.addEventListener("click", function() {
     memberModal.classList.remove("show");
 });
 
-// بستن با کلیک روی فضای بیرون پنجره
+
+// بستن با کلیک بیرون پنجره
 memberModal.addEventListener("click", function(event) {
+
     if (event.target === memberModal) {
         memberModal.classList.remove("show");
     }
 });
+
+
 // نمایش شاگردان و سوابق
 function displayMembers() {
+
     membersList.innerHTML = "";
     historyList.innerHTML = "";
 
     let searchText = memberSearch.value.trim().toLowerCase();
 
     let filteredMembers = members.filter(function(member) {
+
         let name = String(member.fullName || "").toLowerCase();
         let phone = String(member.phone || "");
 
@@ -335,6 +387,7 @@ function displayMembers() {
     });
 
     filteredMembers.forEach(function(member) {
+
         let memberSubscriptions = subscriptions.filter(function(subscription) {
             return subscription.memberId === member.id;
         });
@@ -350,6 +403,7 @@ function displayMembers() {
         let status = "بدون اشتراک";
 
         if (activeSubscription) {
+
             let expired = isSubscriptionExpired(activeSubscription);
 
             let usedSessions = activeSubscription.attendance.filter(function(date) {
@@ -382,32 +436,40 @@ function displayMembers() {
         ];
 
         values.forEach(function(value, index) {
-    let cell = document.createElement("td");
-    cell.textContent = value;
 
-    if (index === 0) {
-        cell.classList.add("member-name");
-        cell.addEventListener("click", function() {
-            showMemberProfile(member);
+            let cell = document.createElement("td");
+            cell.textContent = value;
+
+            if (index === 0) {
+
+                cell.classList.add("member-name");
+
+                cell.addEventListener("click", function() {
+                    showMemberProfile(member);
+                });
+            }
+
+            row.appendChild(cell);
         });
-    }
-
-    row.appendChild(cell);
-});
 
         let actionCell = document.createElement("td");
 
-        // دکمه ویرایش اطلاعات
+        // ویرایش اطلاعات شاگرد
         let editBtn = document.createElement("button");
+
         editBtn.textContent = "ویرایش اطلاعات";
         editBtn.className = "renew-btn";
 
         editBtn.addEventListener("click", function() {
+
             editingMemberId = member.id;
             isEditingDetails = true;
 
             document.getElementById("fullName").value = member.fullName;
             document.getElementById("phone").value = member.phone;
+
+            document.getElementById("discipline").value =
+                activeSubscription ? activeSubscription.discipline || "" : "";
 
             registerSection.classList.add("show");
 
@@ -416,23 +478,30 @@ function displayMembers() {
                 block: "center"
             });
 
-            alert("نام و شماره تماس را اصلاح کن و سپس دکمه ثبت را بزن.");
+            alert("اطلاعات شاگرد را اصلاح کن و سپس دکمه ثبت را بزن.");
         });
 
         actionCell.appendChild(editBtn);
 
-        // دکمه تمدید اشتراک
+
+        // تمدید اشتراک
         let renewBtn = document.createElement("button");
+
         renewBtn.textContent = "تمدید اشتراک";
         renewBtn.className = "renew-btn";
 
         renewBtn.addEventListener("click", function() {
+
             editingMemberId = member.id;
             isEditingDetails = false;
+
             registerForm.reset();
 
             document.getElementById("fullName").value = member.fullName;
             document.getElementById("phone").value = member.phone;
+
+            document.getElementById("discipline").value =
+                activeSubscription ? activeSubscription.discipline || "" : "";
 
             registerSection.classList.add("show");
 
@@ -443,83 +512,97 @@ function displayMembers() {
         });
 
         actionCell.appendChild(renewBtn);
-        row.appendChild(actionCell);
 
+        row.appendChild(actionCell);
         membersList.appendChild(row);
 
+
         // نمایش سوابق اشتراک
-        // نمایش سوابق اشتراک
-memberSubscriptions.forEach(function(subscription) {
-    let historyRow = document.createElement("tr");
+        memberSubscriptions.forEach(function(subscription) {
 
-    let historyValues = [
-        member.fullName,
-        formatDate(subscription.startDate),
-        subscription.plan + " جلسه",
-        Number(subscription.price).toLocaleString("fa-IR") + " تومان",
-        subscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده",
-        subscription.paymentDate ? formatDate(subscription.paymentDate) : "-"
-    ];
+            let historyRow = document.createElement("tr");
 
-    historyValues.forEach(function(value) {
-        let cell = document.createElement("td");
-        cell.textContent = value;
-        historyRow.appendChild(cell);
-    });
+            let historyValues = [
+                member.fullName,
+                formatDate(subscription.startDate),
+                subscription.plan + " جلسه",
+                Number(subscription.price).toLocaleString("fa-IR") + " تومان",
+                subscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده"
+            ];
 
-    // دکمه ثبت پرداخت
-    let actionCell = document.createElement("td");
+            historyValues.forEach(function(value) {
 
-    if (subscription.payment !== "paid") {
-        let paymentBtn = document.createElement("button");
-        paymentBtn.textContent = "ثبت پرداخت";
-        paymentBtn.className = "renew-btn";
+                let cell = document.createElement("td");
+                cell.textContent = value;
+                historyRow.appendChild(cell);
+            });
 
-        paymentBtn.addEventListener("click", function() {
-            let confirmPayment = confirm("آیا شهریه این اشتراک پرداخت شده است؟");
+            // دکمه ثبت پرداخت
+            let actionCell = document.createElement("td");
 
-            if (!confirmPayment) return;
+            if (subscription.payment !== "paid") {
 
-            subscription.payment = "paid";
-            subscription.paymentDate = dateToISO(new Date());
+                let paymentBtn = document.createElement("button");
 
-            localStorage.setItem(
-                "subscriptions",
-                JSON.stringify(subscriptions)
-            );
+                paymentBtn.textContent = "ثبت پرداخت";
+                paymentBtn.className = "renew-btn";
 
-            displayMembers();
-            updateDashboard();
+                paymentBtn.addEventListener("click", function() {
 
-            alert("پرداخت با موفقیت ثبت شد.");
+                    let confirmPayment = confirm("آیا شهریه این اشتراک پرداخت شده است؟");
+
+                    if (!confirmPayment) return;
+
+                    subscription.payment = "paid";
+                    subscription.paymentDate = dateToISO(new Date());
+
+                    saveData();
+
+                    displayMembers();
+                    updateDashboard();
+                    updateMonthlyIncome();
+
+                    alert("پرداخت با موفقیت ثبت شد.");
+                });
+
+                actionCell.appendChild(paymentBtn);
+
+            } else {
+
+                actionCell.textContent = "-";
+            }
+
+            historyRow.appendChild(actionCell);
+            historyList.appendChild(historyRow);
         });
-
-        actionCell.appendChild(paymentBtn);
-    } else {
-        actionCell.textContent = "-";
-    }
-
-    historyRow.appendChild(actionCell);
-    historyList.appendChild(historyRow);
-});
     });
 }
 
+
 // ثبت شاگرد، ویرایش اطلاعات یا تمدید اشتراک
 registerForm.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     let fullName = document.getElementById("fullName").value.trim();
     let phone = document.getElementById("phone").value.trim();
+
+    let discipline = disciplineInput.value;
 
     if (!fullName) {
         alert("نام شاگرد را وارد کن.");
         return;
     }
 
+    if (!discipline) {
+        alert("لطفاً رشته ورزشی شاگرد را انتخاب کن.");
+        return;
+    }
+
     let member;
 
     if (editingMemberId !== null) {
+
         member = members.find(function(item) {
             return item.id === editingMemberId;
         });
@@ -534,22 +617,27 @@ registerForm.addEventListener("submit", function(event) {
 
         // اگر فقط ویرایش اطلاعات است، اشتراک جدید نساز
         if (isEditingDetails) {
-            localStorage.setItem("members", JSON.stringify(members));
+
+            saveData();
 
             displayMembers();
             displayAttendanceMembers();
             updateDashboard();
 
             registerForm.reset();
+
             editingMemberId = null;
             isEditingDetails = false;
+
             registerSection.classList.remove("show");
 
             alert("اطلاعات شاگرد با موفقیت ویرایش شد.");
+
             return;
         }
 
     } else {
+
         member = {
             id: Date.now(),
             fullName: fullName,
@@ -559,42 +647,47 @@ registerForm.addEventListener("submit", function(event) {
         members.push(member);
     }
 
+
     // ساخت اشتراک جدید
     let paymentStatus = document.getElementById("payment").value;
 
-let newSubscription = {
-    id: Date.now() + 1,
-    memberId: member.id,
-    plan: document.getElementById("plan").value,
-    price: document.getElementById("price").value,
-    startDate: document.getElementById("startDate").value,
-    payment: paymentStatus,
-    paymentDate: paymentStatus === "paid" ? dateToISO(new Date()) : "",
-    attendance: Array(20).fill("")
-};
+    let newSubscription = {
+        id: Date.now() + 1,
+        memberId: member.id,
+        plan: document.getElementById("plan").value,
+        discipline: discipline,
+        price: document.getElementById("price").value,
+        startDate: document.getElementById("startDate").value,
+        payment: paymentStatus,
+        paymentDate: paymentStatus === "paid" ? dateToISO(new Date()) : "",
+        attendance: Array(20).fill("")
+    };
 
     subscriptions.push(newSubscription);
 
-    localStorage.setItem("members", JSON.stringify(members));
-    localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
+    saveData();
 
     displayMembers();
     displayAttendanceMembers();
     updateDashboard();
+    updateMonthlyIncome();
 
     attendanceMember.value = "";
     attendanceGrid.innerHTML = "";
     attendanceStatus.textContent = "";
+
     selectedSubscription = null;
 
     registerForm.reset();
+
     editingMemberId = null;
     isEditingDetails = false;
 
     registerSection.classList.remove("show");
 
-    alert("اطلاعات با موفقیت ثبت شد.");
+    alert("اطلاعات شاگرد با موفقیت ثبت شد.");
 });
+
 
 // عناصر حضور و غیاب
 let attendanceMember = document.getElementById("attendanceMember");
@@ -604,20 +697,27 @@ let attendanceStatus = document.getElementById("attendanceStatus");
 
 let selectedSubscription = null;
 
+
 // پر کردن فهرست شاگردان
 function displayAttendanceMembers() {
+
     attendanceMember.innerHTML = '<option value="">انتخاب شاگرد</option>';
 
     members.forEach(function(member) {
+
         let option = document.createElement("option");
+
         option.value = member.id;
         option.textContent = member.fullName;
+
         attendanceMember.appendChild(option);
     });
 }
 
+
 // نمایش ۲۰ خانه تاریخ
 function displayAttendance() {
+
     attendanceGrid.innerHTML = "";
     attendanceStatus.textContent = "";
 
@@ -634,6 +734,7 @@ function displayAttendance() {
     selectedSubscription = memberSubscriptions[0];
 
     if (!selectedSubscription) {
+
         attendanceGrid.textContent = "این شاگرد اشتراکی ندارد.";
         return;
     }
@@ -653,12 +754,17 @@ function displayAttendance() {
     let expiryText = formatDate(dateToISO(expiryDate));
 
     if (expired) {
+
         attendanceStatus.textContent =
             "اعتبار اشتراک تمام شده است | تاریخ پایان: " + expiryText;
+
     } else if (completed) {
+
         attendanceStatus.textContent =
             "تمام جلسات استفاده شده است | تاریخ پایان: " + expiryText;
+
     } else {
+
         attendanceStatus.textContent =
             "اشتراک فعال است | جلسات باقی‌مانده: " +
             remainingSessions +
@@ -666,7 +772,9 @@ function displayAttendance() {
     }
 
     for (let i = 0; i < 20; i++) {
+
         let input = document.createElement("input");
+
         input.type = "date";
         input.value = selectedSubscription.attendance[i] || "";
         input.id = "attendance-" + i;
@@ -680,13 +788,16 @@ function displayAttendance() {
     }
 }
 
+
 // انتخاب شاگرد
 attendanceMember.addEventListener("change", function() {
     displayAttendance();
 });
 
+
 // ذخیره تاریخ‌ها
 saveAttendance.addEventListener("click", function() {
+
     if (!selectedSubscription) {
         alert("ابتدا یک شاگرد انتخاب کن.");
         return;
@@ -700,7 +811,9 @@ saveAttendance.addEventListener("click", function() {
     let attendanceDates = [];
 
     for (let i = 0; i < 20; i++) {
+
         let input = document.getElementById("attendance-" + i);
+
         attendanceDates.push(input.value);
     }
 
@@ -724,10 +837,7 @@ saveAttendance.addEventListener("click", function() {
 
     selectedSubscription.attendance = attendanceDates;
 
-    localStorage.setItem(
-        "subscriptions",
-        JSON.stringify(subscriptions)
-    );
+    saveData();
 
     displayAttendance();
     updateDashboard();
@@ -735,24 +845,60 @@ saveAttendance.addEventListener("click", function() {
     alert("تاریخ‌های حضور ذخیره شدند.");
 });
 
+
 // جست‌وجوی شاگردان
 memberSearch.addEventListener("input", function() {
     displayMembers();
 });
 
-// نمایش اولیه
-displayAttendanceMembers();
-displayMembers();
-updateDashboard();
-updateMonthlyIncome();
 
-setupFinanceYear();
-updateMonthlyIncome();
-
+// تغییر ماه گزارش مالی
 financeMonth.addEventListener("change", function() {
     updateMonthlyIncome();
 });
 
+
+// تغییر سال گزارش مالی
 financeYear.addEventListener("change", function() {
     updateMonthlyIncome();
 });
+
+
+// نمایش اولیه
+setupFinanceYear();
+
+displayAttendanceMembers();
+displayMembers();
+updateDashboard();
+updateMonthlyIncome();
+// راه‌اندازی تقویم شمسی تاریخ شروع
+const startDatePicker = document.getElementById("startDatePicker");
+const startDateHidden = document.getElementById("startDate");
+
+if (
+    startDatePicker &&
+    startDateHidden &&
+    window.jQuery &&
+    window.persianDate &&
+    jQuery.fn.persianDatepicker
+) {
+    jQuery(startDatePicker).persianDatepicker({
+        format: "YYYY/MM/DD",
+        autoClose: true,
+
+        calendar: {
+            persian: {
+                locale: "fa"
+            }
+        },
+
+        onSelect: function (unixDate) {
+            const gregorianDate = new persianDate(unixDate)
+                .toCalendar("gregorian")
+                .toLocale("en")
+                .format("YYYY-MM-DD");
+
+            startDateHidden.value = gregorianDate;
+        }
+    });
+}
