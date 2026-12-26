@@ -1,3 +1,4 @@
+
 /* =========================
    تنظیمات عمومی
 ========================= */
@@ -29,16 +30,25 @@ header {
     padding: 18px 7%;
     border-bottom: 1px solid #E5D7C5;
     box-shadow: 0 3px 15px rgba(70, 50, 30, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
 }
 
 .logo h1 {
     color: #72543D;
-    font-size: 28px;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .logo span {
+    display: block;
     color: #9A8774;
     font-size: 12px;
+    margin-top: 2px;
+    letter-spacing: 2px;
 }
 
 nav {
@@ -51,14 +61,16 @@ nav a {
     text-decoration: none;
     color: #72543D;
     font-size: 14px;
-    padding: 8px 15px;
+    padding: 9px 14px;
     border-radius: 10px;
-    transition: 0.2s;
+    font-weight: bold;
+    transition: all 0.25s ease;
 }
 
 nav a:hover {
     color: #60442E;
-    background: #EDE2D5;
+    background: #F0E5D5;
+    transform: translateY(-2px);
 }
 
 /* =========================
@@ -119,35 +131,45 @@ main {
 }
 
 .stat-card {
-    position: relative;
-    min-height: 135px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: linear-gradient(145deg, #FFFFFF, #F8F1E8);
+    align-items: center;
+    gap: 18px;
+    min-height: 125px;
+    padding: 22px;
+    background: #FFFCF8;
     border: 1px solid #E8DED2;
     border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 5px 15px rgba(70, 50, 30, 0.05);
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(70, 50, 30, 0.09);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(70, 50, 30, 0.09);
 }
 
-.stat-card h3 {
-    color: #8A725D;
-    font-size: 14px;
-    font-weight: normal;
-}
-
-.stat-card p {
-    color: #65472F;
+.card-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0E5D5;
+    border-radius: 15px;
     font-size: 25px;
+}
+
+.card-info h3 {
+    color: #806F5D;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.card-info p {
+    color: #65472F;
+    font-size: 23px;
     font-weight: bold;
-    margin-top: 12px;
+    margin: 0;
 }
 
 /* =========================
@@ -211,9 +233,9 @@ button:hover {
     display: none;
     margin-top: 35px;
     background: #FFFCF8;
-    border: 1px solid #E5D7C5;
+    border: 1px solid #E8DED2;
     border-radius: 18px;
-    padding: 25px;
+    padding: 30px;
     box-shadow: 0 5px 20px rgba(70, 50, 30, 0.04);
 }
 
@@ -223,6 +245,7 @@ button:hover {
 
 .register-section h2 {
     color: #72543D;
+    font-size: 23px;
     margin-bottom: 25px;
 }
 
@@ -235,12 +258,13 @@ button:hover {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .form-group label {
-    color: #6B5948;
+    color: #72543D;
     font-size: 13px;
+    font-weight: bold;
 }
 
 .form-group input,
@@ -249,9 +273,17 @@ button:hover {
     border: 1px solid #DDCBB5;
     border-radius: 9px;
     padding: 12px;
+    min-height: 45px;
     color: #493B30;
     font-family: Tahoma, sans-serif;
     outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    background: #FFFFFF;
+    border-color: #947457;
 }
 
 #registerForm button {
@@ -262,6 +294,21 @@ button:hover {
     font-weight: bold;
     cursor: pointer;
     grid-column: 1 / -1;
+}
+
+#registerForm button,
+#registerBtn,
+#saveAttendance {
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#registerForm button:hover,
+#registerBtn:hover,
+#saveAttendance:hover {
+    background: #624831;
+    box-shadow: 0 5px 12px rgba(70, 50, 30, 0.15);
 }
 
 /* =========================
@@ -301,326 +348,38 @@ select:focus {
 .table-container {
     width: 100%;
     overflow-x: auto;
-    border-radius: 12px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-    background: #FFFFFF;
-}
-
-th,
-td {
-    padding: 14px;
-    text-align: center;
-    border-bottom: 1px solid #EEE7DF;
-}
-
-th {
-    color: #65472F;
-    background: #EDE3D8;
-    font-size: 14px;
-}
-
-td {
-    color: #493B30;
-    font-size: 13px;
-}
-
-tr:hover td {
-    background: #FBF7F1;
-}
-
-/* =========================
-   دکمه تمدید
-========================= */
-
-.renew-btn {
-    background: #80634A;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 14px;
-    cursor: pointer;
-    font-family: Tahoma, sans-serif;
-}
-
-.renew-btn:hover {
-    background: #5D4937;
-}
-
-/* =========================
-   حضور و غیاب
-========================= */
-
-#attendance {
-    margin-top: 30px;
-    padding: 25px;
-    background: #FFFCF8;
-    border: 1px solid #E5D7C5;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(70, 50, 30, 0.04);
-}
-
-#attendance h2 {
-    color: #72543D;
-}
-
-#attendanceMember {
-    width: 100%;
-    max-width: 300px;
-    padding: 10px;
-    margin: 15px 0;
-    border: 1px solid #E5D7C5;
-    border-radius: 8px;
-    background: #F7F1E7;
-    color: #493B30;
-}
-
-#attendanceGrid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin: 20px 0;
-}
-
-#attendanceGrid input {
-    width: 100%;
-    min-width: 0;
-    padding: 10px 5px;
-    border: 1px solid #E5D7C5;
-    border-radius: 8px;
-    background: #F7F1E7;
-    color: #493B30;
-}
-
-#attendanceStatus {
-    margin: 15px 0;
-    padding: 12px;
-    border-radius: 8px;
-    background: #EDE1D1;
-    color: #80634A;
-    font-weight: bold;
-}
-
-#saveAttendance {
-    background: #80634A;
-    color: white;
-    padding: 10px 22px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* =========================
-   تاریخچه
-========================= */
-
-#history {
-    margin-top: 30px;
-}
-
-/* =========================
-   واکنش گرا
-========================= */
-
-@media (max-width: 900px) {
-
-    main {
-        padding: 30px 4%;
-    }
-
-    .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    header {
-        flex-direction: column;
-        gap: 18px;
-        padding: 18px;
-    }
-
-    nav {
-        gap: 8px;
-        justify-content: center;
-    }
-
-    nav a {
-        padding: 7px 10px;
-        font-size: 13px;
-    }
-
-    main {
-        padding: 20px 4%;
-    }
-
-    #home {
-        min-height: 280px;
-        padding: 20px;
-    }
-
-    #home h2 {
-        font-size: 21px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    #registerForm {
-        grid-template-columns: 1fr;
-    }
-
-    #attendanceGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .register-section,
-    .members-section,
-    #attendance {
-        padding: 16px;
-    }
-
-}
-/* طراحی جدید کارت های داشبورد */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.stat-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    min-height: 125px;
-    padding: 22px;
-    background: #FFFCF8;
-    border: 1px solid #E8DED2;
-    border-radius: 18px;
-    transition: 0.25s;
-}
-
-.stat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(70, 50, 30, 0.09);
-}
-
-.card-icon {
-    width: 55px;
-    height: 55px;
-    min-width: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #F0E5D5;
-    border-radius: 15px;
-    font-size: 25px;
-}
-
-.card-info h3 {
-    color: #806F5D;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.card-info p {
-    color: #65472F;
-    font-size: 23px;
-    font-weight: bold;
-    margin: 0;
-}
-
-@media (max-width: 900px) {
-    .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 550px) {
-    .stats {
-        grid-template-columns: 1fr;
-    }
-}
-/* ===== هدر حرفه‌ای تن آرا ===== */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 252, 248, 0.96);
-    backdrop-filter: blur(12px);
-    padding: 18px 7%;
-    box-shadow: 0 4px 18px rgba(70, 50, 30, 0.06);
-}
-
-.logo h1 {
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    display: block;
-    margin-top: 2px;
-    letter-spacing: 2px;
-}
-
-nav a {
-    padding: 9px 14px;
-    border-radius: 10px;
-    font-weight: bold;
-    transition: all 0.25s ease;
-}
-
-nav a:hover {
-    background: #F0E5D5;
-    color: #60442E;
-    transform: translateY(-2px);
-}
-
-@media (max-width: 600px) {
-    header {
-        position: relative;
-        padding: 18px 12px;
-    }
-}
-/* ===== جدول حرفه‌ای تن آرا ===== */
-
-.table-container {
-    margin-top: 20px;
     border-radius: 14px;
+    margin-top: 20px;
     border: 1px solid #E8DED2;
     box-shadow: 0 4px 15px rgba(70, 50, 30, 0.04);
 }
 
 table {
+    width: 100%;
+    min-width: 600px;
     background: #FFFCF8;
     border-collapse: separate;
     border-spacing: 0;
-    overflow: hidden;
+}
+
+th,
+td {
+    padding: 15px 13px;
+    text-align: center;
+    border-bottom: 1px solid #EEE7DF;
+    white-space: nowrap;
 }
 
 th {
-    background: #EDE3D8;
     color: #65472F;
+    background: #EDE3D8;
+    font-size: 14px;
     font-weight: bold;
-    white-space: nowrap;
-    padding: 16px 13px;
 }
 
 td {
-    padding: 15px 13px;
     color: #493B30;
-    border-bottom: 1px solid #EEE7DF;
-    white-space: nowrap;
+    font-size: 13px;
 }
 
 tbody tr:last-child td {
@@ -629,6 +388,19 @@ tbody tr:last-child td {
 
 tbody tr:hover td {
     background: #F7F1E7;
+}
+
+.table-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #CBB69E;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #F3EDE5;
 }
 
 /* جستجوی شاگردان */
@@ -650,35 +422,35 @@ tbody tr:hover td {
     box-shadow: 0 0 0 3px rgba(148, 116, 87, 0.12);
 }
 
-/* دکمه های عملیات */
+/* =========================
+   دکمه تمدید
+========================= */
 
 .renew-btn {
-    padding: 9px 14px;
+    background: #80634A;
+    color: white;
+    border: none;
     border-radius: 9px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-family: Tahoma, sans-serif;
     font-weight: bold;
 }
 
-/* اسکرول جدول */
-
-.table-container::-webkit-scrollbar {
-    height: 7px;
+.renew-btn:hover {
+    background: #5D4937;
 }
 
-.table-container::-webkit-scrollbar-thumb {
-    background: #CBB69E;
-    border-radius: 10px;
-}
-
-.table-container::-webkit-scrollbar-track {
-    background: #F3EDE5;
-}
-/* ===== حضور و غیاب حرفه ای ===== */
+/* =========================
+   حضور و غیاب
+========================= */
 
 #attendance {
+    margin-top: 30px;
+    padding: 28px;
     background: #FFFCF8;
     border: 1px solid #E8DED2;
     border-radius: 18px;
-    padding: 28px;
     box-shadow: 0 5px 20px rgba(70, 50, 30, 0.04);
 }
 
@@ -699,9 +471,11 @@ tbody tr:hover td {
     max-width: 400px;
     width: 100%;
     padding: 13px;
+    margin: 15px 0;
     border-radius: 10px;
     background: #F7F1E7;
     border: 1px solid #DDCBB5;
+    color: #493B30;
     font-family: Tahoma;
 }
 
@@ -744,53 +518,17 @@ tbody tr:hover td {
 }
 
 #saveAttendance {
+    background: #80634A;
+    color: white;
     padding: 12px 25px;
-    font-weight: bold;
+    border: none;
     border-radius: 10px;
+    cursor: pointer;
 }
 
-@media (max-width: 600px) {
-    #attendanceGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}/* ===== فرم ثبت نام حرفه ای ===== */
-
-.register-section {
-    background: #FFFCF8;
-    border: 1px solid #E8DED2;
-    border-radius: 18px;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(70, 50, 30, 0.04);
-}
-
-.register-section h2 {
-    color: #72543D;
-    font-size: 23px;
-    margin-bottom: 25px;
-}
-
-.form-group {
-    gap: 12px;
-}
-
-.form-group label {
-    font-weight: bold;
-    color: #72543D;
-}
-
-.form-group input,
-.form-group select {
-    min-height: 45px;
-    transition: 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    background: #FFFFFF;
-    border-color: #947457;
-}
-
-/* ===== سوابق اشتراک ===== */
+/* =========================
+   تاریخچه و گزارش مالی
+========================= */
 
 #history {
     margin-top: 35px;
@@ -800,24 +538,6 @@ tbody tr:hover td {
     color: #72543D;
     margin-bottom: 20px;
 }
-
-/* ===== دکمه ها ===== */
-
-#registerForm button,
-#registerBtn,
-#saveAttendance {
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-#registerForm button:hover,
-#registerBtn:hover,
-#saveAttendance:hover {
-    background: #624831;
-    box-shadow: 0 5px 12px rgba(70, 50, 30, 0.15);
-}
-/* ===== گزارش مالی ===== */
 
 #finance {
     margin-top: 30px;
@@ -897,16 +617,9 @@ tbody tr:hover td {
     color: #998875;
 }
 
-@media (max-width: 550px) {
-    .finance-box {
-        padding: 18px;
-    }
-
-    .finance-header {
-        align-items: stretch;
-    }
-}
-/* ===== پنجره پرونده شاگرد ===== */
+/* =========================
+   پنجره پرونده شاگرد
+========================= */
 
 .member-modal {
     display: none;
@@ -959,13 +672,6 @@ tbody tr:hover td {
     line-height: 2;
 }
 
-@media (max-width: 550px) {
-    .member-modal-content {
-        padding: 22px;
-    }
-}
-/* ===== جزئیات پرونده شاگرد ===== */
-
 .member-name {
     color: #80634A;
     font-weight: bold;
@@ -989,7 +695,10 @@ tbody tr:hover td {
     margin: 5px 0;
     font-size: 14px;
 }
-/* بخش رشته‌های باشگاه */
+
+/* =========================
+   بخش رشته‌های باشگاه
+========================= */
 
 #disciplines {
     margin-top: 30px;
@@ -1038,8 +747,147 @@ tbody tr:hover td {
     line-height: 1.8;
 }
 
+/* =========================
+   اصلاح تقویم شمسی
+========================= */
+
+.datepicker-plot-area {
+    direction: rtl !important;
+    font-family: Tahoma, sans-serif !important;
+    z-index: 9999 !important;
+}
+
+.datepicker-plot-area table {
+    width: auto !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+.datepicker-plot-area th,
+.datepicker-plot-area td {
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    border: none !important;
+    text-align: center !important;
+    background: transparent !important;
+}
+
+.datepicker-plot-area tr:hover td {
+    background: transparent !important;
+}
+
+.datepicker-plot-area .table-days td {
+    padding: 2px !important;
+}
+
+.datepicker-plot-area .table-days td span {
+    display: block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin: auto;
+    border-radius: 50%;
+}
+
+.datepicker-plot-area .table-days td span:hover {
+    background: #F0E5D5 !important;
+}
+
+.datepicker-plot-area .table-days td span.selected {
+    background: #80634A !important;
+    color: #FFFFFF !important;
+}
+
+/* =========================
+   واکنش گرا
+========================= */
+
+@media (max-width: 900px) {
+    main {
+        padding: 30px 4%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 700px) {
     .discipline-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 12px;
+        position: relative;
+    }
+
+    nav {
+        gap: 8px;
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 20px 4%;
+    }
+
+    #home {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    #home h2 {
+        font-size: 21px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    #registerForm {
+        grid-template-columns: 1fr;
+    }
+
+    #attendanceGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .register-section,
+    .members-section,
+    #attendance {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 550px) {
+    .finance-box {
+        padding: 18px;
+    }
+
+    .finance-header {
+        align-items: stretch;
+    }
+
+    .member-modal-content {
+        padding: 22px;
+    }
+
+    .stats {
         grid-template-columns: 1fr;
     }
 }
