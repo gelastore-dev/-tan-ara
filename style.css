@@ -23,13 +23,13 @@ body {
 header {
     width: 100%;
     min-height: 85px;
-    background: #FFFCF8;
+    background: rgba(255, 252, 248, 0.96);
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 18px 7%;
     border-bottom: 1px solid #E5D7C5;
-    box-shadow: 0 3px 15px rgba(70, 50, 30, 0.05);
+    box-shadow: 0 4px 18px rgba(70, 50, 30, 0.06);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -221,10 +221,6 @@ button:hover {
     font-weight: bold;
 }
 
-#registerBtn:hover {
-    background: #624831;
-}
-
 /* =========================
    فرم ثبت نام
 ========================= */
@@ -390,6 +386,8 @@ tbody tr:hover td {
     background: #F7F1E7;
 }
 
+/* اسکرول جدول */
+
 .table-container::-webkit-scrollbar {
     height: 7px;
 }
@@ -414,12 +412,6 @@ tbody tr:hover td {
     border: 1px solid #DDCBB5;
     border-radius: 10px;
     font-family: Tahoma;
-}
-
-#memberSearch:focus {
-    border-color: #947457;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(148, 116, 87, 0.12);
 }
 
 /* =========================
@@ -495,11 +487,6 @@ tbody tr:hover td {
     background: #F7F1E7;
     border: 1px solid #DDCBB5;
     color: #493B30;
-}
-
-#attendanceGrid input:focus {
-    border-color: #947457;
-    box-shadow: 0 0 0 3px rgba(148, 116, 87, 0.12);
 }
 
 #attendanceGrid input:disabled {
@@ -748,60 +735,101 @@ tbody tr:hover td {
 }
 
 /* =========================
-   اصلاح تقویم شمسی
+   تقویم شمسی
 ========================= */
 
 .datepicker-plot-area {
     direction: rtl !important;
     font-family: Tahoma, sans-serif !important;
+    width: 290px !important;
+    max-width: 95vw !important;
+    padding: 12px !important;
+    background: #FFFCF8 !important;
+    border: 1px solid #E5D7C5 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 25px rgba(70, 50, 30, 0.12) !important;
     z-index: 9999 !important;
 }
 
+.datepicker-plot-area .datepicker-day-view,
+.datepicker-plot-area .datepicker-month-view,
+.datepicker-plot-area .datepicker-year-view {
+    width: 100% !important;
+}
+
 .datepicker-plot-area table {
-    width: auto !important;
+    width: 100% !important;
     min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
     border-collapse: collapse !important;
     border-spacing: 0 !important;
-    table-layout: auto !important;
     background: transparent !important;
     overflow: visible !important;
 }
 
 .datepicker-plot-area th,
 .datepicker-plot-area td {
+    width: 14.28% !important;
     min-width: 0 !important;
-    width: auto !important;
-    padding: 0 !important;
-    white-space: normal !important;
+    padding: 3px 0 !important;
     border: none !important;
     text-align: center !important;
+    white-space: normal !important;
     background: transparent !important;
+    font-family: Tahoma, sans-serif !important;
+}
+
+.datepicker-plot-area .datepicker-navigator {
+    background: #F0E5D5 !important;
+    border-radius: 9px !important;
+    margin-bottom: 8px !important;
+}
+
+.datepicker-plot-area .datepicker-navigator .pwt-btn {
+    color: #72543D !important;
+    font-family: Tahoma, sans-serif !important;
+}
+
+.datepicker-plot-area .table-days td span {
+    display: block !important;
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    margin: auto !important;
+    border-radius: 50% !important;
+    color: #493B30 !important;
+    font-size: 13px !important;
+    transition: 0.2s !important;
+}
+
+.datepicker-plot-area .table-days td span:hover {
+    background: #F0E5D5 !important;
+    color: #72543D !important;
+}
+
+.datepicker-plot-area .table-days td span.selected {
+    background: #80634A !important;
+    color: #FFFFFF !important;
+}
+
+.datepicker-plot-area .table-days td span.today {
+    border: 1px solid #80634A !important;
 }
 
 .datepicker-plot-area tr:hover td {
     background: transparent !important;
 }
 
-.datepicker-plot-area .table-days td {
-    padding: 2px !important;
+.datepicker-plot-area .datepicker-footer {
+    border-top: 1px solid #E5D7C5 !important;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
 }
 
-.datepicker-plot-area .table-days td span {
-    display: block;
-    width: 32px;
-    height: 32px;
-    line-height: 32px;
-    margin: auto;
-    border-radius: 50%;
-}
-
-.datepicker-plot-area .table-days td span:hover {
-    background: #F0E5D5 !important;
-}
-
-.datepicker-plot-area .table-days td span.selected {
-    background: #80634A !important;
-    color: #FFFFFF !important;
+.datepicker-plot-area .datepicker-footer .pwt-btn {
+    color: #80634A !important;
+    font-family: Tahoma, sans-serif !important;
 }
 
 /* =========================
@@ -872,6 +900,11 @@ tbody tr:hover td {
     #attendance {
         padding: 16px;
     }
+
+    .datepicker-plot-area {
+        width: 280px !important;
+        padding: 8px !important;
+    }
 }
 
 @media (max-width: 550px) {
@@ -885,9 +918,5 @@ tbody tr:hover td {
 
     .member-modal-content {
         padding: 22px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
     }
 }
