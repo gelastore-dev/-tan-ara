@@ -305,23 +305,55 @@
                 آشنایی با کلاس‌ها و رشته‌های ورزشی باشگاه
             </p>
 
-            <div class="discipline-list">
+            
+<div class="discipline-list">
 
-                <div class="discipline-item">
-                    <h3>TRX</h3>
-                    <p>تمرین با بندهای مقاومتی و وزن بدن</p>
-                </div>
+    <div class="discipline-item" data-discipline="TRX">
+        <h3>TRX</h3>
+        <p>تمرین با بندهای مقاومتی و وزن بدن</p>
+        <span>مشاهده شاگردان ←</span>
+    </div>
 
-                <div class="discipline-item">
-                    <h3>فانکشنال</h3>
-                    <p>تمرینات قدرتی و آمادگی جسمانی</p>
-                </div>
+    <div class="discipline-item" data-discipline="فانکشنال">
+        <h3>فانکشنال</h3>
+        <p>تمرینات قدرتی و آمادگی جسمانی</p>
+        <span>مشاهده شاگردان ←</span>
+    </div>
 
-                <div class="discipline-item">
-                    <h3>پیلاتس</h3>
-                    <p>تمرکز بر انعطاف‌پذیری، تعادل و کنترل بدن</p>
-                </div>
+    <div class="discipline-item" data-discipline="پیلاتس">
+        <h3>پیلاتس</h3>
+        <p>تمرکز بر انعطاف‌پذیری، تعادل و کنترل بدن</p>
+        <span>مشاهده شاگردان ←</span>
+    </div>
 
+</div>
+
+
+        </section>
+
+        <!-- شاگردان هر رشته -->
+        <section id="disciplineMembers" class="members-section">
+
+            <h2 id="disciplineMembersTitle">شاگردان رشته</h2>
+
+            <button id="backToDisciplines" type="button">
+                بازگشت به رشته‌ها
+            </button>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نام شاگرد</th>
+                            <th>شماره تماس</th>
+                            <th>تعداد جلسات</th>
+                            <th>وضعیت پرداخت</th>
+                            <th>تاریخ شروع</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="disciplineMembersList"></tbody>
+                </table>
             </div>
 
         </section>

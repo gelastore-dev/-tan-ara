@@ -871,6 +871,100 @@ displayAttendanceMembers();
 displayMembers();
 updateDashboard();
 updateMonthlyIncome();
+
+// نمایش شاگردان رشته انتخاب‌شده
+
+const disciplineCards = document.querySelectorAll(".discipline-item");
+const disciplineMembersSection = document.getElementById("disciplineMembers");
+const disciplineMembersTitle = document.getElementById("disciplineMembersTitle");
+const disciplineMembersList = document.getElementById("disciplineMembersList");
+const backToDisciplines = document.getElementById("backToDisciplines");
+
+disciplineCards.forEach(function(card) {
+
+    card.addEventListener("click", function() {
+
+        const selectedDiscipline = card.dataset.discipline;
+
+        disciplineMembersTitle.textContent =
+            "شاگردان رشته " + selectedDiscipline;
+
+        disciplineMembersList.innerHTML = "";
+
+        const filteredSubscriptions = subscriptions.filter(function(subscription) {
+            return subscription.discipline === selectedDiscipline;
+        });
+
+        if (filteredSubscriptions.length === 0) {
+
+            disciplineMembersList.innerHTML =
+                '<tr><td colspan="5">هنوز شاگردی در این رشته ثبت نشده است.</td></tr>';
+
+        } else {
+
+            filteredSubscriptions.forEach(function(subscription) {
+
+                const member = members.find(function(item) {
+                    return item.id === subscription.memberId;
+                });
+
+                if (!member) return;
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    member.fullName,
+                    member.phone || "-",
+                    subscription.plan + " جلسه",
+                    subscription.payment === "paid" ? "پرداخت شده" : "پرداخت نشده",
+                    formatDate(subscription.startDate)
+                ];
+
+                values.forEach(function(value, index) {
+
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+
+                    if (index === 0) {
+                        cell.classList.add("member-name");
+
+                        cell.addEventListener("click", function() {
+                            showMemberProfile(member);
+                        });
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                disciplineMembersList.appendChild(row);
+            });
+        }
+
+        disciplineMembersSection.classList.add("show");
+
+        disciplineMembersSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+});
+
+
+// بازگشت به رشته‌ها
+
+backToDisciplines.addEventListener("click", function() {
+
+    disciplineMembersSection.classList.remove("show");
+
+    document.getElementById("disciplines").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
 // راه‌اندازی تقویم شمسی تاریخ شروع
 const startDatePicker = document.getElementById("startDatePicker");
 const startDateHidden = document.getElementById("startDate");
