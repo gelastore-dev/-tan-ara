@@ -29,18 +29,15 @@ let isEditingDetails = false;
 
 // آماده‌سازی اطلاعات اشتراک‌های قبلی
 subscriptions = subscriptions.map(function(subscription) {
-
     if (!Array.isArray(subscription.attendance)) {
         subscription.attendance = Array(20).fill("");
     }
-
     return subscription;
 });
 
 
 // تبدیل تاریخ و نمایش شمسی
 function formatDate(date) {
-
     if (!date) return "-";
 
     let gregorianDate = new Date(date + "T12:00:00");
@@ -55,7 +52,6 @@ function formatDate(date) {
 
 // تبدیل تاریخ به فرمت ذخیره‌سازی
 function dateToISO(date) {
-
     let year = date.getFullYear();
     let month = String(date.getMonth() + 1).padStart(2, "0");
     let day = String(date.getDate()).padStart(2, "0");
@@ -66,7 +62,6 @@ function dateToISO(date) {
 
 // محاسبه تاریخ پایان اشتراک
 function getExpiryDate(startDate) {
-
     let date = new Date(startDate + "T00:00:00");
     let originalDay = date.getDate();
 
@@ -87,7 +82,6 @@ function getExpiryDate(startDate) {
 
 // بررسی پایان اعتبار
 function isSubscriptionExpired(subscription) {
-
     let expiryDate = getExpiryDate(subscription.startDate);
 
     let today = new Date();
@@ -99,19 +93,16 @@ function isSubscriptionExpired(subscription) {
 
 // انتقال اطلاعات قدیمی به ساختار جدید
 members = members.map(function(member, index) {
-
     if (!member.id) {
         member.id = Date.now() + index;
     }
 
     if (member.plan && member.startDate) {
-
         let exists = subscriptions.some(function(subscription) {
             return subscription.memberId === member.id;
         });
 
         if (!exists) {
-
             subscriptions.push({
                 id: Date.now() + index,
                 memberId: member.id,
@@ -136,7 +127,6 @@ members = members.map(function(member, index) {
 
 // ذخیره اطلاعات
 function saveData() {
-
     localStorage.setItem("members", JSON.stringify(members));
     localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
 }
@@ -146,7 +136,6 @@ saveData();
 
 // محاسبه آمار داشبورد
 function updateDashboard() {
-
     document.getElementById("totalMembers").textContent =
         members.length.toLocaleString("fa-IR");
 
@@ -156,7 +145,6 @@ function updateDashboard() {
     let debt = 0;
 
     members.forEach(function(member) {
-
         let memberSubscriptions = subscriptions.filter(function(subscription) {
             return subscription.memberId === member.id;
         });
@@ -182,11 +170,8 @@ function updateDashboard() {
         }
 
         if (latestSubscription.payment === "paid") {
-
             income += Number(latestSubscription.price) || 0;
-
         } else {
-
             unpaidCount++;
             debt += Number(latestSubscription.price) || 0;
         }
@@ -208,7 +193,6 @@ function updateDashboard() {
 
 // گرفتن سال و ماه شمسی
 function getJalaliYearMonth(dateString) {
-
     let date = new Date(dateString + "T12:00:00");
 
     let parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
@@ -225,14 +209,12 @@ function getJalaliYearMonth(dateString) {
 
 // تنظیم سال و ماه گزارش مالی
 function setupFinanceYear() {
-
     let currentDate = getJalaliYearMonth(dateToISO(new Date()));
     let currentYear = Number(currentDate.year);
 
     financeYear.innerHTML = '<option value="">انتخاب سال</option>';
 
     for (let year = currentYear - 3; year <= currentYear + 1; year++) {
-
         let option = document.createElement("option");
 
         option.value = String(year);
@@ -248,7 +230,6 @@ function setupFinanceYear() {
 
 // محاسبه درآمد ماهانه شمسی
 function updateMonthlyIncome() {
-
     let selectedMonth = financeMonth.value;
     let selectedYear = financeYear.value;
 
@@ -256,19 +237,16 @@ function updateMonthlyIncome() {
     let paymentCount = 0;
 
     subscriptions.forEach(function(subscription) {
-
         if (
             subscription.payment === "paid" &&
             subscription.paymentDate
         ) {
-
             let paymentDate = getJalaliYearMonth(subscription.paymentDate);
 
             if (
                 paymentDate.month === selectedMonth &&
                 paymentDate.year === selectedYear
             ) {
-
                 income += Number(subscription.price) || 0;
                 paymentCount++;
             }
@@ -285,7 +263,6 @@ function updateMonthlyIncome() {
 
 // باز و بسته کردن فرم ثبت شاگرد
 registerBtn.addEventListener("click", function() {
-
     editingMemberId = null;
     isEditingDetails = false;
 
@@ -297,7 +274,6 @@ registerBtn.addEventListener("click", function() {
 
 // نمایش پرونده شاگرد
 function showMemberProfile(member) {
-
     memberDetails.innerHTML = "";
 
     let title = document.createElement("h3");
@@ -321,14 +297,12 @@ function showMemberProfile(member) {
     });
 
     if (memberSubscriptions.length === 0) {
-
         let message = document.createElement("p");
         message.textContent = "هنوز اشتراکی ثبت نشده است.";
         memberDetails.appendChild(message);
     }
 
     memberSubscriptions.forEach(function(subscription) {
-
         let item = document.createElement("div");
         item.className = "profile-subscription";
 
@@ -342,7 +316,6 @@ function showMemberProfile(member) {
         ];
 
         details.forEach(function(detail) {
-
             let paragraph = document.createElement("p");
             paragraph.textContent = detail;
             item.appendChild(paragraph);
@@ -363,7 +336,6 @@ closeMemberModal.addEventListener("click", function() {
 
 // بستن با کلیک بیرون پنجره
 memberModal.addEventListener("click", function(event) {
-
     if (event.target === memberModal) {
         memberModal.classList.remove("show");
     }
@@ -372,14 +344,12 @@ memberModal.addEventListener("click", function(event) {
 
 // نمایش شاگردان و سوابق
 function displayMembers() {
-
     membersList.innerHTML = "";
     historyList.innerHTML = "";
 
     let searchText = memberSearch.value.trim().toLowerCase();
 
     let filteredMembers = members.filter(function(member) {
-
         let name = String(member.fullName || "").toLowerCase();
         let phone = String(member.phone || "");
 
@@ -387,7 +357,6 @@ function displayMembers() {
     });
 
     filteredMembers.forEach(function(member) {
-
         let memberSubscriptions = subscriptions.filter(function(subscription) {
             return subscription.memberId === member.id;
         });
@@ -403,7 +372,6 @@ function displayMembers() {
         let status = "بدون اشتراک";
 
         if (activeSubscription) {
-
             let expired = isSubscriptionExpired(activeSubscription);
 
             let usedSessions = activeSubscription.attendance.filter(function(date) {
@@ -436,12 +404,10 @@ function displayMembers() {
         ];
 
         values.forEach(function(value, index) {
-
             let cell = document.createElement("td");
             cell.textContent = value;
 
             if (index === 0) {
-
                 cell.classList.add("member-name");
 
                 cell.addEventListener("click", function() {
@@ -461,7 +427,6 @@ function displayMembers() {
         editBtn.className = "renew-btn";
 
         editBtn.addEventListener("click", function() {
-
             editingMemberId = member.id;
             isEditingDetails = true;
 
@@ -491,7 +456,6 @@ function displayMembers() {
         renewBtn.className = "renew-btn";
 
         renewBtn.addEventListener("click", function() {
-
             editingMemberId = member.id;
             isEditingDetails = false;
 
@@ -519,7 +483,6 @@ function displayMembers() {
 
         // نمایش سوابق اشتراک
         memberSubscriptions.forEach(function(subscription) {
-
             let historyRow = document.createElement("tr");
 
             let historyValues = [
@@ -531,7 +494,6 @@ function displayMembers() {
             ];
 
             historyValues.forEach(function(value) {
-
                 let cell = document.createElement("td");
                 cell.textContent = value;
                 historyRow.appendChild(cell);
@@ -541,14 +503,12 @@ function displayMembers() {
             let actionCell = document.createElement("td");
 
             if (subscription.payment !== "paid") {
-
                 let paymentBtn = document.createElement("button");
 
                 paymentBtn.textContent = "ثبت پرداخت";
                 paymentBtn.className = "renew-btn";
 
                 paymentBtn.addEventListener("click", function() {
-
                     let confirmPayment = confirm("آیا شهریه این اشتراک پرداخت شده است؟");
 
                     if (!confirmPayment) return;
@@ -568,7 +528,6 @@ function displayMembers() {
                 actionCell.appendChild(paymentBtn);
 
             } else {
-
                 actionCell.textContent = "-";
             }
 
@@ -581,7 +540,6 @@ function displayMembers() {
 
 // ثبت شاگرد، ویرایش اطلاعات یا تمدید اشتراک
 registerForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
     let fullName = document.getElementById("fullName").value.trim();
@@ -602,7 +560,6 @@ registerForm.addEventListener("submit", function(event) {
     let member;
 
     if (editingMemberId !== null) {
-
         member = members.find(function(item) {
             return item.id === editingMemberId;
         });
@@ -617,7 +574,6 @@ registerForm.addEventListener("submit", function(event) {
 
         // اگر فقط ویرایش اطلاعات است، اشتراک جدید نساز
         if (isEditingDetails) {
-
             saveData();
 
             displayMembers();
@@ -637,7 +593,6 @@ registerForm.addEventListener("submit", function(event) {
         }
 
     } else {
-
         member = {
             id: Date.now(),
             fullName: fullName,
@@ -700,11 +655,9 @@ let selectedSubscription = null;
 
 // پر کردن فهرست شاگردان
 function displayAttendanceMembers() {
-
     attendanceMember.innerHTML = '<option value="">انتخاب شاگرد</option>';
 
     members.forEach(function(member) {
-
         let option = document.createElement("option");
 
         option.value = member.id;
@@ -715,9 +668,8 @@ function displayAttendanceMembers() {
 }
 
 
-// نمایش ۲۰ خانه تاریخ
+// نمایش ۲۰ خانه تاریخ با تقویم شمسی
 function displayAttendance() {
-
     attendanceGrid.innerHTML = "";
     attendanceStatus.textContent = "";
 
@@ -734,7 +686,6 @@ function displayAttendance() {
     selectedSubscription = memberSubscriptions[0];
 
     if (!selectedSubscription) {
-
         attendanceGrid.textContent = "این شاگرد اشتراکی ندارد.";
         return;
     }
@@ -754,17 +705,14 @@ function displayAttendance() {
     let expiryText = formatDate(dateToISO(expiryDate));
 
     if (expired) {
-
         attendanceStatus.textContent =
             "اعتبار اشتراک تمام شده است | تاریخ پایان: " + expiryText;
 
     } else if (completed) {
-
         attendanceStatus.textContent =
             "تمام جلسات استفاده شده است | تاریخ پایان: " + expiryText;
 
     } else {
-
         attendanceStatus.textContent =
             "اشتراک فعال است | جلسات باقی‌مانده: " +
             remainingSessions +
@@ -773,18 +721,64 @@ function displayAttendance() {
 
     for (let i = 0; i < 20; i++) {
 
+        // تاریخ ذخیره‌شده همچنان میلادی است
+        let storedDate = selectedSubscription.attendance[i] || "";
+
+        // فیلد نمایشی تقویم شمسی
+        let picker = document.createElement("input");
+        picker.type = "text";
+        picker.id = "attendance-picker-" + i;
+        picker.placeholder = "انتخاب تاریخ شمسی";
+        picker.readOnly = true;
+
+        // فیلد مخفی برای حفظ فرمت ذخیره‌سازی قبلی
         let input = document.createElement("input");
-
-        input.type = "date";
-        input.value = selectedSubscription.attendance[i] || "";
+        input.type = "hidden";
         input.id = "attendance-" + i;
+        input.value = storedDate;
 
-        input.disabled =
+        // نمایش تاریخ‌های قبلی به شمسی
+        if (storedDate && window.persianDate) {
+            picker.value = new persianDate(
+                new Date(storedDate + "T12:00:00").getTime()
+            ).format("YYYY/MM/DD");
+        }
+
+        let isDisabled =
             expired ||
             completed ||
             i >= Number(selectedSubscription.plan);
 
+        picker.disabled = isDisabled;
+
+        attendanceGrid.appendChild(picker);
         attendanceGrid.appendChild(input);
+
+        // فعال‌سازی تقویم شمسی
+        if (
+            !isDisabled &&
+            window.jQuery &&
+            window.persianDate &&
+            jQuery.fn.persianDatepicker
+        ) {
+            jQuery(picker).persianDatepicker({
+                format: "YYYY/MM/DD",
+                autoClose: true,
+
+                calendar: {
+                    persian: {
+                        locale: "fa"
+                    }
+                },
+
+                onSelect: function(unixDate) {
+                    input.value = new persianDate(unixDate)
+                        .toCalendar("gregorian")
+                        .toLocale("en")
+                        .format("YYYY-MM-DD");
+                }
+            });
+        }
     }
 }
 
@@ -797,7 +791,6 @@ attendanceMember.addEventListener("change", function() {
 
 // ذخیره تاریخ‌ها
 saveAttendance.addEventListener("click", function() {
-
     if (!selectedSubscription) {
         alert("ابتدا یک شاگرد انتخاب کن.");
         return;
@@ -811,9 +804,7 @@ saveAttendance.addEventListener("click", function() {
     let attendanceDates = [];
 
     for (let i = 0; i < 20; i++) {
-
         let input = document.getElementById("attendance-" + i);
-
         attendanceDates.push(input.value);
     }
 
@@ -872,8 +863,8 @@ displayMembers();
 updateDashboard();
 updateMonthlyIncome();
 
-// نمایش شاگردان رشته انتخاب‌شده
 
+// نمایش شاگردان رشته انتخاب‌شده
 const disciplineCards = document.querySelectorAll(".discipline-item");
 const disciplineMembersSection = document.getElementById("disciplineMembers");
 const disciplineMembersTitle = document.getElementById("disciplineMembersTitle");
@@ -881,9 +872,7 @@ const disciplineMembersList = document.getElementById("disciplineMembersList");
 const backToDisciplines = document.getElementById("backToDisciplines");
 
 disciplineCards.forEach(function(card) {
-
     card.addEventListener("click", function() {
-
         const selectedDiscipline = card.dataset.discipline;
 
         disciplineMembersTitle.textContent =
@@ -896,14 +885,11 @@ disciplineCards.forEach(function(card) {
         });
 
         if (filteredSubscriptions.length === 0) {
-
             disciplineMembersList.innerHTML =
                 '<tr><td colspan="5">هنوز شاگردی در این رشته ثبت نشده است.</td></tr>';
 
         } else {
-
             filteredSubscriptions.forEach(function(subscription) {
-
                 const member = members.find(function(item) {
                     return item.id === subscription.memberId;
                 });
@@ -921,7 +907,6 @@ disciplineCards.forEach(function(card) {
                 ];
 
                 values.forEach(function(value, index) {
-
                     const cell = document.createElement("td");
                     cell.textContent = value;
 
@@ -946,24 +931,20 @@ disciplineCards.forEach(function(card) {
             behavior: "smooth",
             block: "start"
         });
-
     });
-
 });
 
 
 // بازگشت به رشته‌ها
-
 backToDisciplines.addEventListener("click", function() {
-
     disciplineMembersSection.classList.remove("show");
 
     document.getElementById("disciplines").scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
-
 });
+
 
 // راه‌اندازی تقویم شمسی تاریخ شروع
 const startDatePicker = document.getElementById("startDatePicker");
@@ -986,7 +967,7 @@ if (
             }
         },
 
-        onSelect: function (unixDate) {
+        onSelect: function(unixDate) {
             const gregorianDate = new persianDate(unixDate)
                 .toCalendar("gregorian")
                 .toLocale("en")
