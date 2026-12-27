@@ -920,3 +920,9 @@ tbody tr:hover td {
         padding: 22px;
     }
 }
+/* مخفی کردن روزهای ماه قبل و بعد */
+.datepicker-plot-area
+.datepicker-day-view
+.table-days td span.other-month {
+    visibility: hidden !important;
+}
