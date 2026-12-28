@@ -436,6 +436,29 @@ function displayMembers() {
             document.getElementById("discipline").value =
                 activeSubscription ? activeSubscription.discipline || "" : "";
 
+            // پر کردن اطلاعات اشتراک فعلی برای ویرایش
+            if (activeSubscription) {
+                document.getElementById("plan").value = String(activeSubscription.plan || "");
+                document.getElementById("price").value = activeSubscription.price || "";
+                document.getElementById("payment").value = activeSubscription.payment || "unpaid";
+                document.getElementById("startDate").value = activeSubscription.startDate || "";
+
+                const datePicker = document.getElementById("startDatePicker");
+                if (datePicker) {
+                    datePicker.value = activeSubscription.startDate && window.persianDate
+                        ? new persianDate(new Date(activeSubscription.startDate + "T12:00:00").getTime()).format("YYYY/MM/DD")
+                        : "";
+                }
+            } else {
+                document.getElementById("plan").value = "";
+                document.getElementById("price").value = "";
+                document.getElementById("payment").value = "unpaid";
+                document.getElementById("startDate").value = "";
+
+                const datePicker = document.getElementById("startDatePicker");
+                if (datePicker) datePicker.value = "";
+            }
+
             registerSection.classList.add("show");
 
             registerForm.scrollIntoView({
@@ -447,6 +470,51 @@ function displayMembers() {
         });
 
         actionCell.appendChild(editBtn);
+
+        // حذف شاگرد و تمام سوابق مربوط به او
+        let deleteBtn = document.createElement("button");
+
+        deleteBtn.textContent = "حذف شاگرد";
+        deleteBtn.className = "renew-btn delete-btn";
+        deleteBtn.style.marginRight = "6px";
+
+        deleteBtn.addEventListener("click", function() {
+            let confirmed = confirm(
+                "آیا مطمئنی می‌خواهی «" + member.fullName +
+                "» و تمام سوابق اشتراک و حضور و غیابش را حذف کنی؟ این کار قابل بازگشت نیست."
+            );
+
+            if (!confirmed) return;
+
+            members = members.filter(function(item) {
+                return item.id !== member.id;
+            });
+
+            subscriptions = subscriptions.filter(function(subscription) {
+                return subscription.memberId !== member.id;
+            });
+
+            if (selectedSubscription && selectedSubscription.memberId === member.id) {
+                selectedSubscription = null;
+                attendanceMember.value = "";
+                attendanceGrid.innerHTML = "";
+                attendanceStatus.textContent = "";
+            }
+
+            saveData();
+            displayMembers();
+            displayAttendanceMembers();
+            updateDashboard();
+            updateMonthlyIncome();
+
+            memberModal.classList.remove("show");
+            disciplineMembersSection.classList.remove("show");
+            disciplineMembersList.innerHTML = "";
+
+            alert("شاگرد و تمام سوابق مربوط به او حذف شدند.");
+        });
+
+        actionCell.appendChild(deleteBtn);
 
 
         // تمدید اشتراک
@@ -572,13 +640,61 @@ registerForm.addEventListener("submit", function(event) {
         member.fullName = fullName;
         member.phone = phone;
 
-        // اگر فقط ویرایش اطلاعات است، اشتراک جدید نساز
+        // ویرایش اطلاعات فردی و آخرین اشتراک، بدون حذف سوابق قبلی
         if (isEditingDetails) {
+            let latestSubscription = subscriptions
+                .filter(function(subscription) {
+                    return subscription.memberId === member.id;
+                })
+                .sort(function(a, b) {
+                    return b.startDate.localeCompare(a.startDate);
+                })[0];
+
+            let plan = document.getElementById("plan").value;
+            let price = document.getElementById("price").value;
+            let startDate = document.getElementById("startDate").value;
+            let paymentStatus = document.getElementById("payment").value;
+
+            if (!plan || !price || !startDate) {
+                alert("لطفاً تعداد جلسات، شهریه و تاریخ شروع را کامل کن.");
+                return;
+            }
+
+            if (latestSubscription) {
+                latestSubscription.plan = plan;
+                latestSubscription.discipline = discipline;
+                latestSubscription.price = price;
+                latestSubscription.startDate = startDate;
+                latestSubscription.payment = paymentStatus;
+
+                if (paymentStatus === "paid") {
+                    if (!latestSubscription.paymentDate) {
+                        latestSubscription.paymentDate = dateToISO(new Date());
+                    }
+                } else {
+                    latestSubscription.paymentDate = "";
+                }
+
+            } else {
+                subscriptions.push({
+                    id: Date.now() + 1,
+                    memberId: member.id,
+                    plan: plan,
+                    discipline: discipline,
+                    price: price,
+                    startDate: startDate,
+                    payment: paymentStatus,
+                    paymentDate: paymentStatus === "paid" ? dateToISO(new Date()) : "",
+                    attendance: Array(20).fill("")
+                });
+            }
+
             saveData();
 
             displayMembers();
             displayAttendanceMembers();
             updateDashboard();
+            updateMonthlyIncome();
 
             registerForm.reset();
 
@@ -587,8 +703,7 @@ registerForm.addEventListener("submit", function(event) {
 
             registerSection.classList.remove("show");
 
-            alert("اطلاعات شاگرد با موفقیت ویرایش شد.");
-
+            alert("اطلاعات شاگرد و اشتراک فعلی با موفقیت ویرایش شد. سوابق اشتراک‌های قبلی حفظ شدند.");
             return;
         }
 
